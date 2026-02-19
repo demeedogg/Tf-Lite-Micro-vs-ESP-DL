@@ -1,0 +1,2 @@
+source /home/steve/esp/get_started/benchMarks/dl_benchmar/build/gdbinit/symbols
+source /home/steve/esp/get_started/benchMarks/dl_benchmar/build/gdbinit/connect

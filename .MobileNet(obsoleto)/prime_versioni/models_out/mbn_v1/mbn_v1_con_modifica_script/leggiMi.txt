@@ -1,0 +1,24 @@
+questi modelli sono stati ottenuti dallo script nell dir benchMarks/MobileNet/scripts/generazione_modelli/MobileNet_v1_0.25_96.py
+
+ma con una modifica per provare a cambiare il log dell'output di ppq che informava che alcuni layer non erano stati quantizzati, in particolare la modifica sta qua:
+
+
+    # 3. Aggiungi i layer finali
+    x = base_model.output
+    x = tf.keras.layers.GlobalAveragePooling2D()(x)
+    x = tf.keras.layers.Flatten()(x)
+
+    # output = tf.keras.layers.Dense(1000, activation='softmax')(x) #commento perchè provo con la modalità sotto per velocizzare un pelo di più
+
+    # MODIFICA: Separa Dense e Softmax
+    # Spesso i quantizzatori gestiscono meglio Dense puro (Linear) in INT8
+    # e lasciano Softmax a parte.
+    x = tf.keras.layers.Dense(1000)(x)
+    output = tf.keras.layers.Activation('softmax')(x)
+
+    # 4. Assembla il modello usando il TENSOR di input esplicito
+    model = tf.keras.Model(inputs=input_tensor, outputs=output)
+
+    return model
+
+nel metodo get_model()

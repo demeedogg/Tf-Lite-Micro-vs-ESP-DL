@@ -1,0 +1,50 @@
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+============================================================
+                  TFLITE MEMORY PROFILE
+============================================================
+Tensor Arena Size     : 1048576 bytes
+Arena Actual Usage    : 314580 bytes (30.00%)
+Arena Headroom        : 733996 bytes (Unused/Wasted)
+============================================================
+
+Model_Arena_Used_Bytes: 314580
+System_SPIRAM_Used_KB: 1024
+
+Numero di cicli: 20
+Numero di cicli riscaldamento: 10
+
+Avg_Time_ms: 1174.34
+Min_Time_ms: 1174.34
+Max_Time_ms: 1174.38
+FPS: 0.85
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+generato dallo script genera_tflite_plain.py, senza layer add che era il collo di bottiglia per tflite (resnet)
+espdl gestisce molto meglio questi layer e ottiene velocità molto superiori
+
+============================================================
+                  TFLITE MEMORY PROFILE
+============================================================
+Tensor Arena Size     : 1048576 bytes
+Arena Actual Usage    : 239956 bytes (22.88%)
+Arena Headroom        : 808620 bytes (Unused/Wasted)
+============================================================
+
+Model_Arena_Used_Bytes: 239956
+System_SPIRAM_Used_KB: 1024
+
+Numero di cicli: 20
+Numero di cicli riscaldamento: 10
+
+Avg_Time_ms: 531.65
+Min_Time_ms: 531.64
+Max_Time_ms: 531.66
+FPS: 1.88

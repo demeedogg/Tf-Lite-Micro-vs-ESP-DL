@@ -1,0 +1,14 @@
+Command: ninja all
+[0/1] Re-running CMake...
+-- Minimal build - OFF
+-- git rev-parse returned 'fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).'
+-- Could not use 'git describe' to determine PROJECT_VER.
+-- Building ESP-IDF components for target esp32s3
+NOTICE: Processing 3 dependencies:
+NOTICE: [1/3] espressif/esp-nn (1.1.2)
+NOTICE: [2/3] espressif/esp-tflite-micro (1.3.5)
+NOTICE: [3/3] idf (5.5.1)
+-- Configuring incomplete, errors occurred!
+FAILED: build.ninja 
+/home/steve/.espressif/tools/cmake/3.30.2/bin/cmake --regenerate-during-build -S/home/steve/esp/get_started/benchMarks/tflite_benchmark -B/home/steve/esp/get_started/benchMarks/tflite_benchmark/build

@@ -1,0 +1,121 @@
+Command: /home/steve/.espressif/python_env/idf5.5_py3.12_env/bin/python /home/steve/esp/v5.5.1/esp-idf/tools/idf_monitor.py -p /dev/ttyACM0 -b 115200 --toolchain-prefix xtensa-esp32s3-elf- --target esp32s3 --revision 0 /home/steve/esp/get_started/benchMarks/dl_benchmar/build/dl_benchmark.elf /home/steve/esp/get_started/benchMarks/dl_benchmar/build/bootloader/bootloader.elf -m '/home/steve/.espressif/python_env/idf5.5_py3.12_env/bin/python' '/home/steve/esp/v5.5.1/esp-idf/tools/idf.py'
+[0;32mI (147) esp_image: segment 1: paddr=00075b40 vaddr=3fc94400 sizeESP-ROM:esp32s3-20210327[0m
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x420098af
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+[0;32mI (24) boot: ESP-IDF v5.5.1-dirty 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Jan  7 2026 19:24:32[0m
+[0;32mI (25) boot: Multicore bootloader[0m
+[0;32mI (25) boot: chip revision: v0.2[0m
+[0;32mI (28) boot: efuse block revision: v1.3[0m
+[0;32mI (32) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (35) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (39) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (43) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (50) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (56) boot:  0 factory          factory app      00 00 00010000 007d0000[0m
+[0;32mI (63) boot: End of partition table[0m
+[0;32mI (66) esp_image: segment 0: paddr=00010020 vaddr=3c100020 size=65b18h (416536) map[0m
+[0;32mI (147) esp_image: segment 1: paddr=00075b40 vaddr=3fc94400 size=03260h ( 12896) load[0m
+[0;32mI (150) esp_image: segment 2: paddr=00078da8 vaddr=40374000 size=07270h ( 29296) load[0m
+[0;32mI (157) esp_image: segment 3: paddr=00080020 vaddr=42000020 size=f2e1ch (994844) map[0m
+[0;32mI (334) esp_image: segment 4: paddr=00172e44 vaddr=4037b270 size=0912ch ( 37164) load[0m
+[0;32mI (342) esp_image: segment 5: paddr=0017bf78 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (349) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (349) boot: Disabling RNG early entropy source...[0m
+[0;32mI (360) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (360) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (360) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (362) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (367) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (371) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (375) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (380) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (385) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (389) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (395) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (399) MSPI Timing: PSRAM timing tuning index: 4[0m
+[0;32mI (403) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (407) esp_psram: Speed: 80MHz[0m
+[0;32mI (410) cpu_start: Multicore app[0m
+[0;32mI (819) esp_psram: SPI SRAM memory test OK[0m
+[0;32mI (828) cpu_start: Pro cpu start user code[0m
+[0;32mI (828) cpu_start: cpu freq: 240000000 Hz[0m
+[0;32mI (828) app_init: Application information:[0m
+[0;32mI (828) app_init: Project name:     dl_benchmark[0m
+[0;32mI (833) app_init: App version:      1[0m
+[0;32mI (836) app_init: Compile time:     Jan  7 2026 19:23:55[0m
+[0;32mI (841) app_init: ELF file SHA256:  3020f4142...[0m
+[0;32mI (845) app_init: ESP-IDF:          v5.5.1-dirty[0m
+[0;32mI (850) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (853) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (857) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (861) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (868) heap_init: At 3FC992D8 len 00050438 (321 KiB): RAM[0m
+[0;32mI (873) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (878) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (883) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (889) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (896) spi_flash: detected chip: boya[0m
+[0;32mI (898) spi_flash: flash io: dio[0m
+[0;32mI (902) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (908) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (915) main_task: Started on CPU0[0m
+[0;32mI (925) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations[0m
+[0;32mI (925) main_task: Calling app_main()[0m
+
+============================================================
+                  CHIP SPECIFICATIONS (ESP-DL)              
+============================================================
+Model             : ESP32-S3
+Cores             : 2
+CPU Frequency     : 240 MHz
+Flash Size        : 16 MB
+PSRAM Size        : 8 MB
+Internal RAM      : 414 KB
+============================================================
+
+[0;32mI (1015) BENCHMARK-DL: Model Loaded. Input Shape: [1, 96, 96, 3][0m
+
+[0;32mI (1015) dl::Model: model:main_graph, version:0[0m
+[0;32mI (1015) dl::Model: MODEL LOCATION IN FLASH RODATA[0m
+[0;32mI (1015) dl::Model: +----------------+--------------+----------+--------------+[0m
+[0;32mI (1025) dl::Model: |                     memory summary                      |[0m
+[0;32mI (1025) dl::Model: +----------------+--------------+----------+--------------+[0m
+[0;32mI (1035) dl::Model: |                | internal RAM | PSRAM    | FLASH        |[0m
+[0;32mI (1045) dl::Model: +----------------+--------------+----------+--------------+[0m
+[0;32mI (1045) dl::Model: | fbs_model      |              |          | 192.80KB     |[0m
+[0;32mI (1055) dl::Model: |  -- parameter  |              |          |  -- 182.98KB |[0m
+[0;32mI (1065) dl::Model: +----------------+--------------+----------+--------------+[0m
+[0;32mI (1075) dl::Model: | parameter_copy |              | 182.98KB |              |[0m
+[0;32mI (1075) dl::Model: +----------------+--------------+----------+--------------+[0m
+[0;32mI (1085) dl::Model: | variable       |              | 360.00KB |              |[0m
+[0;32mI (1095) dl::Model: +----------------+--------------+----------+--------------+[0m
+[0;32mI (1095) dl::Model: | others         | 3.92KB       | 2.66KB   |              |[0m
+[0;32mI (1105) dl::Model: +----------------+--------------+----------+--------------+[0m
+[0;32mI (1115) dl::Model: | total          | 3.92KB       | 545.64KB | 192.80KB     |[0m
+[0;32mI (1115) dl::Model: +----------------+--------------+----------+--------------+[0m
+
+[0;32mI (2045) dl::Model: +-----------------------------+---------+----------+[0m
+[0;32mI (2045) dl::Model: |                  module summary                  |[0m
+[0;32mI (2045) dl::Model: +-----------------------------+---------+----------+[0m
+[0;32mI (2055) dl::Model: | name                        | type    | latency  |[0m
+[0;32mI (2055) dl::Model: +-----------------------------+---------+----------+[0m
+[0;32mI (2065) dl::Model: | total                       |         | 914970us |[0m
+[0;32mI (2075) dl::Model: +-----------------------------+---------+----------+[0m
+[0;32mI (2075) dl::Model: | /decoder/decoder.1/Conv     | Conv    | 661831us |[0m
+[0;32mI (2085) dl::Model: +-----------------------------+---------+----------+[0m
+[0;32mI (2095) dl::Model: | /encoder/encoder.6/Conv     | Conv    | 164777us |[0m
+[0;32mI (2095) dl::Model: +-----------------------------+---------+----------+[0m
+[0;32mI (2105) dl::Model: | /decoder/decoder.9/Conv     | Conv    | 34769us  |[0m
+[0;32mI (2105) dl::Model: +-----------------------------+---------+----------+[0m
+[0;32mI (2115) dl::Model: | /decoder/decoder.5/Conv     | Conv    | 20053us  |[0m
+[0;32mI (2125) dl::Model: +-----------------------------+---------+----------+[0m
+[0;32mI (2125) 

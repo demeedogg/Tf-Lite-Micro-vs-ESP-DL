@@ -1,0 +1,15 @@
+{
+  "idf.openOcdConfigs": [
+    "board/esp32s3-builtin.cfg"
+  ],
+  "idf.customExtraVars": {
+    "IDF_TARGET": "esp32s3"
+  },
+  "clangd.path": "/home/steve/.espressif/tools/esp-clang/esp-19.1.2_20250312/esp-clang/bin/clangd",
+  "clangd.arguments": [
+    "--background-index",
+    "--query-driver=**",
+    "--compile-commands-dir=/home/steve/esp/get_started/benchMarks/dl_benchmar/build"
+  ],
+  "idf.currentSetup": "/home/steve/esp/v5.5.1/esp-idf"
+}

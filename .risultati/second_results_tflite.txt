@@ -1,0 +1,177 @@
+============================================================
+MobilieNetV1 alpha=0.25 input=96x96
+============================================================
+[questo è stato generato dagli script di prima generazione (mobilenet_v1_0.25_96.py) , quelli che convertivano il formato tflite in onnx e poi in espdl con ppq, ma non mi piaceva perchè rallentava molto le prestazioni di espdl a causa di alcuni layer di conversione di formato (credo che sia per colpa del channel last or channel first)]
+
+
+============================================================
+                  TFLITE MEMORY PROFILE
+============================================================
+Tensor Arena Size     : 262144 bytes
+Arena Actual Usage    : 115268 bytes (43.97%)
+Arena Headroom        : 146876 bytes (Unused/Wasted)
+
+NOTE: 'Arena Actual Usage' is equivalent to ESP-DL 'Peak RAM'.
+============================================================
+
+I (928) TFLITE_BENCH: Warming up (10 rounds)...
+I (2058) TFLITE_BENCH: Running Benchmark (20 iterations)...
+BENCHMARK_START
+Backend: TFLite_Micro
+Model_Arena_Used_Bytes: 115268
+System_SPIRAM_Used_KB: 256 // allocata non usata tutta
+Numero di cicli: 20
+Numero di cicli riscaldamento: 10
+Avg_Time_ms: 112.95
+Min_Time_ms: 112.92
+Max_Time_ms: 113.27
+FPS: 8.85
+BENCHMARK_END
+
+
+============================================================
+MobileNetV1 alpha=0.25 input=96x96
+============================================================
+
+[script in mbn_v1/genera_tflite_1.py la versione genera_tflite (quella da cui ero partito) non runnava per il layer softmax, quindi qua è stato rimosso.
+Questo perchè a differenza dello script: mobilenet_v1_0.25_96.py non carica i pesei di imagenet]
+
+============================================================
+                  TFLITE MEMORY PROFILE
+============================================================
+Tensor Arena Size     : 1048576 bytes
+Arena Actual Usage    : 115076 bytes (10.97%)
+Arena Headroom        : 933500 bytes (Unused/Wasted)
+============================================================
+
+Model_Arena_Used_Bytes: 115076
+System_SPIRAM_Used_KB: 1024
+Numero di cicli: 20
+Numero di cicli riscaldamento: 10
+Avg_Time_ms: 110.47
+Min_Time_ms: 110.45
+Max_Time_ms: 110.86
+FPS: 9.05
+
+
+
+################################################################################################################################################################################
+
+MobilieNetV2 alpha=0.35 input=96x96
+
+============================================================
+                  CHIP SPECIFICATIONS (TFLite)
+============================================================
+Model             : ESP32-S3
+Cores             : 2
+CPU Frequency     : 240 MHz
+Flash Size        : 16 MB
+PSRAM Size        : 8 MB
+Internal RAM      : 426 KB
+============================================================
+
+
+============================================================
+                  TFLITE MEMORY PROFILE
+============================================================
+Tensor Arena Size     : 360000 bytes = 3.6 Mb
+Arena Actual Usage    : 330516 bytes (91.81%)
+Arena Headroom        : 29484 bytes (Unused/Wasted)
+
+NOTE: 'Arena Actual Usage' is equivalent to ESP-DL 'Peak RAM'.
+============================================================
+
+I (1189) TFLITE_BENCH: Warming up (10 rounds)...
+I (4159) TFLITE_BENCH: Running Benchmark (20 iterations)...
+BENCHMARK_START
+Backend: TFLite_Micro
+Model_Arena_Used_Bytes: 330516
+System_SPIRAM_Used_KB: 352
+Numero di cicli: 20
+Numero di cicli riscaldamento: 10
+Avg_Time_ms: 296.29
+Min_Time_ms: 296.26
+Max_Time_ms: 296.61
+FPS: 3.38
+BENCHMARK_END
+I (10169) main_task: Returned from app_main()
+
+################################################################################################################################################################################
+
+simple_cnn_96 [esp-nn]
+
+============================================================
+                  TFLITE MEMORY PROFILE
+============================================================
+Tensor Arena Size     : 389376 bytes
+Arena Actual Usage    : 371924 bytes (95.52%)
+Arena Headroom        : 17452 bytes (Unused/Wasted)
+============================================================
+
+BENCHMARK_START
+Backend: TFLite_Micro
+Model_Arena_Used_Bytes: 371924
+System_SPIRAM_Used_KB: 384
+Numero di cicli: 20
+Numero di cicli riscaldamento: 10
+Avg_Time_ms: 3122.91
+FPS: 0.32
+BENCHMARK_END
+
+[senza esp-NN]
+
+BENCHMARK_START
+Numero di cicli: 20
+Numero di cicli riscaldamento: 10
+Avg_Time_ms: 5314.26
+FPS: 0.19
+BENCHMARK_END
+
+
+################################################################################################################################################################################
+
+ResNet_tiny 96 con esp-nn
+
+I (835) TFLITE_BENCH: Warming up (10 rounds)...
+I (6355) TFLITE_BENCH: Running Benchmark (20 iterations)...
+BENCHMARK_START
+Backend: TFLite_Micro
+Model_Arena_Used_Bytes: 314708
+System_SPIRAM_Used_KB: 384
+Numero di cicli: 20
+Numero di cicli riscaldamento: 10
+Avg_Time_ms: 551.39
+Min_Time_ms: 551.38
+Max_Time_ms: 551.54
+FPS: 1.81
+BENCHMARK_END
+I (17565) main_task: Returned from app_main()
+
+
+
+[senza esp-NN]
+
+============================================================
+                  TFLITE MEMORY PROFILE
+============================================================
+Tensor Arena Size     : 389376 bytes
+Arena Actual Usage    : 225300 bytes (57.86%)
+Arena Headroom        : 164076 bytes (Unused/Wasted)
+
+NOTE: 'Arena Actual Usage' is equivalent to ESP-DL 'Peak RAM'.
+============================================================
+
+I (832) TFLITE_BENCH: Warming up (10 rounds)...
+I (37482) TFLITE_BENCH: Running Benchmark (20 iterations)...
+BENCHMARK_START
+Backend: TFLite_Micro
+Model_Arena_Used_Bytes: 225300
+System_SPIRAM_Used_KB: 384
+Numero di cicli: 20
+Numero di cicli riscaldamento: 10
+Avg_Time_ms: 3664.81
+Min_Time_ms: 3664.80
+Max_Time_ms: 3664.97
+FPS: 0.27
+BENCHMARK_END
+I (110902) main_task: Returned from app_main()

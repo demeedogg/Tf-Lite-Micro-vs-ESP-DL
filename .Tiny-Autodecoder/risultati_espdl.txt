@@ -1,0 +1,131 @@
+questi risultati sono stati ottenuti con il nuovo script, quello con Resize-Convolution al posto di ConvTranspose2d
+
+
+I (2211) BENCHMARK-DL: Inizio sessione per modalità: AUTO
+Mode: AUTO
+Iterations: 20
+Avg_Time_ms: 917.03
+Min_Time_ms: 917.02
+Max_Time_ms: 917.05
+I (29801) BENCHMARK-DL: Inizio sessione per modalità: SINGLE_CORE
+Mode: SINGLE_CORE
+Iterations: 20
+Avg_Time_ms: 917.03
+Min_Time_ms: 917.03
+Max_Time_ms: 917.04
+I (57381) BENCHMARK-DL: Inizio sessione per modalità: MULTI_CORE
+Mode: MULTI_CORE
+Iterations: 20
+Avg_Time_ms: 529.10
+Min_Time_ms: 529.09
+Max_Time_ms: 529.13
+I (73281) BENCHMARK-DL: Benchmark completato.
+I (73281) main_task: Returned from app_main()
+
+
+
+
+(chiariscimi questo dubbio, ma il size-components dovrei runnarlo e analizzarlo ogni modello che runno? oppure basta farlo una volta per vedere quanto pesa la libreria, che poi è sempre la stessa...)
+in questo caso ho rimosso la maggior parte delle entry
+La risopsta è che non serve runnarlo sempre
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━┳━━━━━━━┳━━━━━━━━━━┳━━━━━━━┳━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━┓
+┃ Archive File                    ┃ Total Size ┃ IRAM ┃ .text ┃ .vectors ┃ DIRAM ┃ .bss ┃ .data ┃ .text ┃ Flash Code ┃  .text ┃ Flash Data ┃ .rodata ┃ .appdesc ┃ RTC FAST ┃ .rtc_reserved ┃ RTC SLOW ┃ .force_slow ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━╇━━━━━━━╇━━━━━━━━━━╇━━━━━━━╇━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━┩
+│ libespressif__esp-dl.a          │     681504 │ 2007 │  2007 │        0 │  3069 │   32 │     0 │  3037 │     662555 │ 662555 │      13873 │   13873 │        0 │        0 │             0 │        0 │           0 │
+│ libstdc++.a                     │     274639 │    0 │     0 │        0 │  4469 │ 4325 │   144 │     0 │     138356 │ 138356 │     131814 │  131814 │        0 │        0 │             0 │        0 │           0 │
+│ libmain.a                       │     199122 │    0 │     0 │        0 │     0 │    0 │     0 │     0 │       1662 │   1662 │     197460 │  197460 │        0 │        0 │             0 │        0 │           0 │
+│ libc.a                          │     111899 │    0 │     0 │        0 │  1128 │  764 │   364 │     0 │     104222 │ 104222 │       6549 │    6549 │        0 │        0 │             0 │        0 │           0 │
+└─────────────────────────────────┴────────────┴──────┴───────┴──────────┴───────┴──────┴───────┴───────┴────────────┴────────┴────────────┴─────────┴──────────┴──────────┴───────────────┴──────────┴─────────────┘
+
+
+
+
+
+                            Memory Type Usage Summary
+┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Memory Type/Section ┃ Used [bytes] ┃ Used [%] ┃ Remain [bytes] ┃ Total [bytes] ┃
+┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ Flash Code          │       994856 │          │                │               │
+│    .text            │       994856 │          │                │               │
+│ Flash Data          │       416568 │          │                │               │
+│    .rodata          │       416312 │          │                │               │
+│    .appdesc         │          256 │          │                │               │
+│ DIRAM               │        70259 │    20.56 │         271501 │        341760 │
+│    .text            │        50075 │    14.65 │                │               │
+│    .data            │        12896 │     3.77 │                │               │
+│    .bss             │         7288 │     2.13 │                │               │
+│ IRAM                │        16384 │    100.0 │              0 │         16384 │
+│    .text            │        15356 │    93.73 │                │               │
+│    .vectors         │         1028 │     6.27 │                │               │
+│ RTC SLOW            │           32 │     0.39 │           8160 │          8192 │
+│    .force_slow      │           32 │     0.39 │                │               │
+│ RTC FAST            │           24 │     0.29 │           8168 │          8192 │
+│    .rtc_reserved    │           24 │     0.29 │                │               │
+└─────────────────────┴──────────────┴──────────┴────────────────┴───────────────┘
+Total image size: 1490811 bytes (.bin may be padded larger)
+
+
+
+
+
+============================================================
+                  CHIP SPECIFICATIONS (ESP-DL)
+============================================================
+Model             : ESP32-S3
+Cores             : 2
+CPU Frequency     : 240 MHz
+Flash Size        : 16 MB
+PSRAM Size        : 8 MB
+Internal RAM      : 414 KB
+============================================================
+
+I (1021) BENCHMARK-DL: Model Loaded. Input Shape: [1, 96, 96, 3]
+
+I (1021) dl::Model: model:main_graph, version:0
+I (1021) dl::Model: MODEL LOCATION IN FLASH RODATA
+I (1021) dl::Model: +----------------+--------------+----------+--------------+
+I (1031) dl::Model: |                     memory summary                      |
+I (1031) dl::Model: +----------------+--------------+----------+--------------+
+I (1041) dl::Model: |                | internal RAM | PSRAM    | FLASH        |
+I (1051) dl::Model: +----------------+--------------+----------+--------------+
+I (1051) dl::Model: | fbs_model      |              |          | 192.81KB     |
+I (1061) dl::Model: |  -- parameter  |              |          |  -- 182.98KB |
+I (1071) dl::Model: +----------------+--------------+----------+--------------+
+I (1081) dl::Model: | parameter_copy |              | 182.98KB |              |
+I (1081) dl::Model: +----------------+--------------+----------+--------------+
+I (1091) dl::Model: | variable       |              | 360.00KB |              |
+I (1101) dl::Model: +----------------+--------------+----------+--------------+
+I (1101) dl::Model: | others         | 3.92KB       | 2.66KB   |              |
+I (1111) dl::Model: +----------------+--------------+----------+--------------+
+I (1121) dl::Model: | total          | 3.92KB       | 545.64KB | 192.81KB     |
+I (1121) dl::Model: +----------------+--------------+----------+--------------+
+
+I (2051) dl::Model: +-----------------------------+---------+----------+
+I (2051) dl::Model: |                  module summary                  |
+I (2051) dl::Model: +-----------------------------+---------+----------+
+I (2061) dl::Model: | name                        | type    | latency  |
+I (2071) dl::Model: +-----------------------------+---------+----------+
+I (2071) dl::Model: | total                       |         | 917862us |
+I (2081) dl::Model: +-----------------------------+---------+----------+
+I (2091) dl::Model: | /decoder/decoder.1/Conv     | Conv    | 663868us |
+I (2091) dl::Model: +-----------------------------+---------+----------+
+I (2101) dl::Model: | /encoder/encoder.6/Conv     | Conv    | 165268us |
+I (2101) dl::Model: +-----------------------------+---------+----------+
+I (2111) dl::Model: | /decoder/decoder.9/Conv     | Conv    | 34894us  |
+I (2121) dl::Model: +-----------------------------+---------+----------+
+I (2121) dl::Model: | /decoder/decoder.5/Conv     | Conv    | 20137us  |
+I (2131) dl::Model: +-----------------------------+---------+----------+
+I (2141) dl::Model: | /decoder/decoder.8/Resize   | Resize  | 9490us   |
+I (2141) dl::Model: +-----------------------------+---------+----------+
+I (2151) dl::Model: | /encoder/encoder.0/Conv     | Conv    | 8199us   |
+I (2161) dl::Model: +-----------------------------+---------+----------+
+I (2161) dl::Model: | /encoder/encoder.3/Conv     | Conv    | 7399us   |
+I (2171) dl::Model: +-----------------------------+---------+----------+
+I (2181) dl::Model: | /decoder/decoder.4/Resize   | Resize  | 4546us   |
+I (2181) dl::Model: +-----------------------------+---------+----------+
+I (2191) dl::Model: | /decoder/decoder.0/Resize   | Resize  | 2243us   |
+I (2191) dl::Model: +-----------------------------+---------+----------+
+I (2201) dl::Model: | /decoder/decoder.10/Sigmoid | Sigmoid | 1818us   |
+I (2211) dl::Model: +-----------------------------+---------+----------+
+
+

@@ -1,0 +1,50 @@
+============================================================
+                  TFLITE MEMORY PROFILE
+============================================================
+Tensor Arena Size     : 1048576 bytes
+Arena Actual Usage    : 115076 bytes (10.97%)
+Arena Headroom        : 933500 bytes (Unused/Wasted)
+============================================================
+
+I (919) TFLITE_BENCH: Warming up (10 rounds)...
+I (2069) TFLITE_BENCH: Running Benchmark (20 iterations)...
+BENCHMARK_START
+Backend: TFLite_Micro
+Model_Arena_Used_Bytes: 115076
+System_SPIRAM_Used_KB: 1024
+Numero di cicli: 20
+Numero di cicli riscaldamento: 10
+Avg_Time_ms: 113.98
+Min_Time_ms: 113.96
+Max_Time_ms: 114.23
+FPS: 8.77
+BENCHMARK_END
+I (4479) main_task: Returned from app_main()
+
+
+
+con dataset, non cambia una ceppa
+
+
+============================================================
+                  TFLITE MEMORY PROFILE
+============================================================
+Tensor Arena Size     : 1048576 bytes
+Arena Actual Usage    : 115076 bytes (10.97%)
+Arena Headroom        : 933500 bytes (Unused/Wasted)
+============================================================
+
+I (916) TFLITE_BENCH: Warming up (10 rounds)...
+I (2066) TFLITE_BENCH: Running Benchmark (20 iterations)...
+BENCHMARK_START
+Backend: TFLite_Micro
+Model_Arena_Used_Bytes: 115076
+System_SPIRAM_Used_KB: 1024
+Numero di cicli: 20
+Numero di cicli riscaldamento: 10
+Avg_Time_ms: 113.98
+Min_Time_ms: 113.97
+Max_Time_ms: 114.23
+FPS: 8.77
+BENCHMARK_END
+I (4476) main_task: Returned from app_main()

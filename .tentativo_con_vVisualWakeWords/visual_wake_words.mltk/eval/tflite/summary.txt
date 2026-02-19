@@ -1,0 +1,10 @@
+Name: visual_wake_words
+Model Type: classification
+Overall accuracy: 85.103%
+Class accuracies:
+- non_person = 88.332%
+- person = 81.671%
+Average ROC AUC: 92.648%
+Class ROC AUC:
+- person = 92.648%
+- non_person = 92.648%

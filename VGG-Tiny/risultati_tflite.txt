@@ -1,0 +1,23 @@
+
+============================================================
+                  TFLITE MEMORY PROFILE
+============================================================
+Tensor Arena Size     : 1048576 bytes
+Arena Actual Usage    : 911956 bytes (86.97%)
+Arena Headroom        : 136620 bytes (Unused/Wasted)
+============================================================
+
+I (894) TFLITE_BENCH: Warming up (10 rounds)...
+I (60984) TFLITE_BENCH: Running Benchmark (20 iterations)...
+BENCHMARK_START
+Backend: TFLite_Micro
+Model_Arena_Used_Bytes: 911956
+System_SPIRAM_Used_KB: 1024
+Numero di cicli: 20
+Numero di cicli riscaldamento: 10
+Avg_Time_ms: 6007.68
+Min_Time_ms: 6007.67
+Max_Time_ms: 6007.84
+FPS: 0.17
+BENCHMARK_END
+I (181194) main_task: Returned from app_main()

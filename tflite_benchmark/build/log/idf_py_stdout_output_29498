@@ -1,0 +1,33 @@
+Command: /home/steve/.espressif/python_env/idf5.5_py3.12_env/bin/python /home/steve/esp/v5.5.1/esp-idf/tools/idf_monitor.py -p /dev/ttyACM0 -b 115200 --toolchain-prefix xtensa-esp32s3-elf- --target esp32s3 --revision 0 /home/steve/esp/get_started/benchMarks/tflite_benchmark/build/tflite_benchmark.elf /home/steve/esp/get_started/benchMarks/tflite_benchmark/build/bootloader/bootloader.elf -m '/home/steve/.espressif/python_env/idf5.5_py3.12_env/bin/python' '/home/steve/esp/v5.5.1/esp-idf/tools/idf.py'
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+[0;32mI (24) boot: ESP-IDF v5.5.1-dirty 2nd stage bootloader[0m
+[0;32mI (25) boot: compile time Jan  8 2026 17:52:20[0m
+[0;32mI (25) boot: Multicore bootloader[0m
+[0;32mI (25) boot: chip revision: v0.2[0m
+[0;32mI (28) boot: efuse block revision: v1.3[0m
+[0;32mI (32) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (36) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (39) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (43) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (50) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 factory          factory app      00 00 00010000 007d0000[0m
+[0;32mI (63) boot: End of partition table[0m
+[0;32mI (67) esp_image: segment 0: paddr=00010020 vaddr=3c040020 size=23e24h (146980) map[0m
+[0;32mI (100) esp_image: segment 1: paddr=00033e4c vaddr=3fc92700 size=02f04h ( 12036) load[0m
+[0;32mI (103) esp_image: segment 2: paddr=00036d58 vaddr=40374000 size=092c0h ( 37568) load[0m
+[0;32mI (112) esp_image: segment 3: paddr=00040020 vaddr=42000020 size=3c7c4h (247748) map[0m
+[0;32mI (156) esp_image: segment 4: paddr=0007c7ec vaddr=4037d2c0 size=05418h ( 21528) load[0m
+[0;32mI (161) esp_image: segment 5: paddr=00081c0c vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (167) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (167) boot: Disabling RNG early entropy source...[0m
+[0;32mI (181) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (181) octal_psram: dev id       : 0x02 (generation 3)[0m

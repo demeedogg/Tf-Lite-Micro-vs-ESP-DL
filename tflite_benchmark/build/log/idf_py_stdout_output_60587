@@ -1,0 +1,23 @@
+Command: ninja size
+[0/1] cd /home/steve/esp/get_started/benchMarks/tflite_benchmark/build && /home/steve/.espressif/tools/cmake/3.30.2/bin/cmake -D "IDF_SIZE_TOOL=/home/steve/.espressif/python_env/idf5.5_py3.12_env/bin/python;-m;esp_idf_size" -D MAP_FILE=/home/steve/esp/get_started/benchMarks/tflite_benchmark/build/tflite_benchmark.map -D OUTPUT_JSON= -P /home/steve/esp/v5.5.1/esp-idf/tools/cmake/run_size_tool.cmake
+                            Memory Type Usage Summary                             
+┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Memory Type/Section ┃ Used [bytes] ┃ Used [%] ┃ Remain [bytes] ┃ Total [bytes] ┃
+┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ Flash Data          │       866868 │          │                │               │
+│    .rodata          │       866612 │          │                │               │
+│    .appdesc         │          256 │          │                │               │
+│ Flash Code          │       260600 │          │                │               │
+│    .text            │       260600 │          │                │               │
+│ DIRAM               │        58603 │    17.15 │         283157 │        341760 │
+│    .text            │        42711 │     12.5 │                │               │
+│    .data            │        12036 │     3.52 │                │               │
+│    .bss             │         3856 │     1.13 │                │               │
+│ IRAM                │        16384 │    100.0 │              0 │         16384 │
+│    .text            │        15356 │    93.73 │                │               │
+│    .vectors         │         1028 │     6.27 │                │               │
+│ RTC SLOW            │           32 │     0.39 │           8160 │          8192 │
+│    .force_slow      │           32 │     0.39 │                │               │
+│ RTC FAST            │           24 │     0.29 │           8168 │          8192 │
+│    .rtc_reserved    │           24 │     0.29 │                │               │
+└─────────────────────┴──────────────┴──────────┴────────────────┴───────────────┘

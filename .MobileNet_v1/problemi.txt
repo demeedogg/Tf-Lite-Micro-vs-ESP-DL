@@ -1,0 +1,35 @@
+in tflite a run time:
+
+
+abort() was called at PC 0x4202df2f on core 0
+--- 0x4202df2f: tflite::QuantizeMultiplierGreaterThanOne(double, long*, int*) at /home/steve/esp/get_started/benchMarks/tflite_benchmark/managed_components/espressif__esp-tflite-micro/tensorflow/lite/kernels/internal/quantization_util.cc:109
+--- (inlined by) tflite::PreprocessSoftmaxScaling(double, double, int, long*, int*) at /home/steve/esp/get_started/benchMarks/tflite_benchmark/managed_components/espressif__esp-tflite-micro/tensorflow/lite/kernels/internal/quantization_util.cc:317
+
+
+Backtrace: 0x4037a215:0x3fc98d20 0x4037a1e1:0x3fc98d40 0x40380162:0x3fc98d60 0x4202df2f:0x3fc98dd0 0x420340f0:0x3fc98df0 0x4202ae78:0x3fc98e50 0x4202f057:0x3fc98e90 0x4200be4e:0x3fc98ed0 0x4200aaf3:0x3fc98f00 0x420483b3:0x3fc98f70
+--- 0x4037a215: panic_abort at /home/steve/esp/v5.5.1/esp-idf/components/esp_system/panic.c:469
+--- 0x4037a1e1: esp_system_abort at /home/steve/esp/v5.5.1/esp-idf/components/esp_system/port/esp_system_chip.c:87
+--- 0x40380162: abort at /home/steve/esp/v5.5.1/esp-idf/components/newlib/src/abort.c:38
+--- 0x4202df2f: tflite::QuantizeMultiplierGreaterThanOne(double, long*, int*) at /home/steve/esp/get_started/benchMarks/tflite_benchmark/managed_components/espressif__esp-tflite-micro/tensorflow/lite/kernels/internal/quantization_util.cc:109
+--- (inlined by) tflite::PreprocessSoftmaxScaling(double, double, int, long*, int*) at /home/steve/esp/get_started/benchMarks/tflite_benchmark/managed_components/espressif__esp-tflite-micro/tensorflow/lite/kernels/internal/quantization_util.cc:317
+--- 0x420340f0: tflite::CalculateSoftmaxParams(TfLiteContext*, TfLiteTensor const*, TfLiteTensor*, TfLiteSoftmaxParams const*, tflite::SoftmaxParams*) at /home/steve/esp/get_started/benchMarks/tflite_benchmark/managed_components/espressif__esp-tflite-micro/tensorflow/lite/micro/kernels/softmax_common.cc:123
+--- 0x4202ae78: tflite::(anonymous namespace)::Prepare(TfLiteContext*, TfLiteNode*) at /home/steve/esp/get_started/benchMarks/tflite_benchmark/managed_components/espressif__esp-tflite-micro/tensorflow/lite/micro/kernels/esp_nn/softmax.cc:149
+--- 0x4202f057: tflite::MicroInterpreterGraph::PrepareSubgraphs() at /home/steve/esp/get_started/benchMarks/tflite_benchmark/managed_components/espressif__esp-tflite-micro/tensorflow/lite/micro/micro_interpreter_graph.cc:153
+--- 0x4200be4e: tflite::MicroInterpreter::AllocateTensors() at /home/steve/esp/get_started/benchMarks/tflite_benchmark/managed_components/espressif__esp-tflite-micro/tensorflow/lite/micro/micro_interpreter.cc:220
+--- 0x4200aaf3: app_main at /home/steve/esp/get_started/benchMarks/tflite_benchmark/main/tflite_benchmark.cpp:145
+--- 0x420483b3: main_task at /home/steve/esp/v5.5.1/esp-idf/components/freertos/app_startup.c:208
+
+
+la soluzione è rimuovere la softmax come fatto nello script genera_tflite_1, dopodichè funziona
+1
+L'Errore: Nel file problemi.txt vedi: abort() ... tflite::QuantizeMultiplierGreaterThanOne ... (inlined by) tflite::PreprocessSoftmaxScaling
+
+Cosa significa: Questo è un problema noto di TFLite Micro quando si usano pesi casuali (random weights) in modalità INT8.
+
+    Causa Matematica: Poiché i pesi sono random (non allenati), l'output dell'ultimo layer prima della Softmax (i logits) può avere una distribuzione di valori molto strana o ampia (scale factor imprevedibili).
+
+    Il Crash: Quando TFLite tenta di calcolare i moltiplicatori per la quantizzazione della funzione Softmax (PreprocessSoftmaxScaling), i valori "sballati" dei pesi random fanno sì che il moltiplicatore calcolato sia > 1 (cosa che l'algoritmo ottimizzato per ESP32 non si aspetta o non supporta per motivi di stabilità numerica), facendo scattare l'asserzione QuantizeMultiplierGreaterThanOne.
+
+    La Soluzione: Rimuovere la Softmax (come hai fatto in genera_tflite_1.py) è la correzione perfetta.
+        Per un benchmark di velocità, la Softmax è trascurabile (pochi cicli).
+        La parte computazionalmente pesante è la Dense (Linear) e le convoluzioni precedenti, che sono rimaste intatte.

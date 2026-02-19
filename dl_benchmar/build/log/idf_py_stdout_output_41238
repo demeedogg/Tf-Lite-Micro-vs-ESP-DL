@@ -1,0 +1,255 @@
+Command: /home/steve/.espressif/python_env/idf5.5_py3.12_env/bin/python /home/steve/esp/v5.5.1/esp-idf/tools/idf_monitor.py -p /dev/ttyACM0 -b 115200 --toolchain-prefix xtensa-esp32s3-elf- --target esp32s3 --revision 0 /home/steve/esp/get_started/benchMarks/dl_benchmar/build/dl_benchmark.elf /home/steve/esp/get_started/benchMarks/dl_benchmar/build/bootloader/bootloader.elf -m '/home/steve/.espressif/python_env/idf5.5_py3.12_env/bin/python' '/home/steve/esp/v5.5.1/esp-idf/tools/idf.py'
+V�k����     : 0x03 (64 Mbit)
+[0;32mI (346) octal_pESP-ROM:esp32s3-20210327[0m
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+[0;32mI (24) boot: ESP-IDF v5.5.1-dirty 2nd stage bootloader[0m
+[0;32mI (25) boot: compile time Jan  7 2026 19:24:32[0m
+[0;32mI (25) boot: Multicore bootloader[0m
+[0;32mI (25) boot: chip revision: v0.2[0m
+[0;32mI (28) boot: efuse block revision: v1.3[0m
+[0;32mI (32) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (36) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (39) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (43) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (50) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 factory          factory app      00 00 00010000 007d0000[0m
+[0;32mI (63) boot: End of partition table[0m
+[0;32mI (67) esp_image: segment 0: paddr=00010020 vaddr=3c100020 size=49f98h (303000) map[0m
+[0;32mI (127) esp_image: segment 1: paddr=00059fc0 vaddr=3fc94400 size=03260h ( 12896) load[0m
+[0;32mI (130) esp_image: segment 2: paddr=0005d228 vaddr=40374000 size=02df0h ( 11760) load[0m
+[0;32mI (134) esp_image: segment 3: paddr=00060020 vaddr=42000020 size=f2e28h (994856) map[0m
+[0;32mI (314) esp_image: segment 4: paddr=00152e50 vaddr=40376df0 size=0d5ach ( 54700) load[0m
+[0;32mI (326) esp_image: segment 5: paddr=00160404 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (333) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (333) boot: Disabling RNG early entropy source...[0m
+[0;32mI (344) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (344) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (344) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (346) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (350) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (355) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (359) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (364) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (369) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (373) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (378) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (383) MSPI Timing: PSRAM timing tuning index: 4[0m
+[0;32mI (387) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (391) esp_psram: Speed: 80MHz[0m
+[0;32mI (394) cpu_start: Multicore app[0m
+[0;32mI (803) esp_psram: SPI SRAM memory test OK[0m
+[0;32mI (812) cpu_start: Pro cpu start user code[0m
+[0;32mI (812) cpu_start: cpu freq: 240000000 Hz[0m
+[0;32mI (812) app_init: Application information:[0m
+[0;32mI (812) app_init: Project name:     dl_benchmark[0m
+[0;32mI (816) app_init: App version:      1[0m
+[0;32mI (820) app_init: Compile time:     Jan  7 2026 19:23:55[0m
+[0;32mI (825) app_init: ELF file SHA256:  4fd762006...[0m
+[0;32mI (829) app_init: ESP-IDF:          v5.5.1-dirty[0m
+[0;32mI (834) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (837) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (841) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (845) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (851) heap_init: At 3FC992D8 len 00050438 (321 KiB): RAM[0m
+[0;32mI (857) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (862) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (867) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (872) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (880) spi_flash: detected chip: boya[0m
+[0;32mI (882) spi_flash: flash io: dio[0m
+[0;32mI (885) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (892) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (898) main_task: Started on CPU0[0m
+[0;32mI (928) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations[0m
+[0;32mI (928) main_task: Calling app_main()[0m
+
+============================================================
+                  CHIP SPECIFICATIONS (ESP-DL)              
+============================================================
+Model             : ESP32-S3
+Cores             : 2
+CPU Frequency     : 240 MHz
+Flash Size        : 16 MB
+PSRAM Size        : 8 MB
+Internal RAM      : 414 KB
+============================================================
+
+[0;32mI (988) BENCHMARK-DL: Model Loaded. Input Shape: [1, 96, 96, 3][0m
+
+[0;32mI (988) dl::Model: model:main_graph, version:0[0m
+[0;32mI (988) dl::Model: MODEL LOCATION IN FLASH RODATA[0m
+[0;32mI (988) dl::Model: +----------------+--------------+----------+-------------+[0m
+[0;32mI (998) dl::Model: |                     memory summary                     |[0m
+[0;32mI (1008) dl::Model: +----------------+--------------+----------+-------------+[0m
+[0;32mI (1008) dl::Model: |                | internal RAM | PSRAM    | FLASH       |[0m
+[0;32mI (1018) dl::Model: +----------------+--------------+----------+-------------+[0m
+[0;32mI (1028) dl::Model: | fbs_model      |              |          | 81.91KB     |[0m
+[0;32mI (1038) dl::Model: |  -- parameter  |              |          |  -- 74.39KB |[0m
+[0;32mI (1038) dl::Model: +----------------+--------------+----------+-------------+[0m
+[0;32mI (1048) dl::Model: | parameter_copy |              | 74.39KB  |             |[0m
+[0;32mI (1058) dl::Model: +----------------+--------------+----------+-------------+[0m
+[0;32mI (1058) dl::Model: | variable       |              | 171.00KB |             |[0m
+[0;32mI (1068) dl::Model: +----------------+--------------+----------+-------------+[0m
+[0;32mI (1078) dl::Model: | others         | 3.28KB       | 1.98KB   |             |[0m
+[0;32mI (1078) dl::Model: +----------------+--------------+----------+-------------+[0m
+[0;32mI (1088) dl::Model: | total          | 3.28KB       | 247.38KB | 81.91KB     |[0m
+[0;32mI (1098) dl::Model: +----------------+--------------+----------+-------------+[0m
+
+[0;32mI (1318) dl::Model: +----------------------------+-------------------+----------+[0m
+[0;32mI (1318) dl::Model: |                      module summary                       |[0m
+[0;32mI (1318) dl::Model: +----------------------------+-------------------+----------+[0m
+[0;32mI (1328) dl::Model: | name                       | type              | latency  |[0m
+[0;32mI (1338) dl::Model: +----------------------------+-------------------+----------+[0m
+[0;32mI (1338) dl::Model: | total                      |                   | 211659us |[0m
+[0;32mI (1348) dl::Model: +----------------------------+-------------------+----------+[0m
+[0;32mI (1358) dl::Model: | /layer2/conv2/Conv         | Conv              | 173564us |[0m
+[0;32mI (1358) dl::Model: +----------------------------+-------------------+----------+[0m
+[0;32mI (1368) dl::Model: | /layer1/conv1/Conv         | Conv              | 10011us  |[0m
+[0;32mI (1378) dl::Model: +----------------------------+-------------------+----------+[0m
+[0;32mI (1388) dl::Model: | /layer1/conv2/Conv         | Conv              | 9824us   |[0m
+[0;32mI (1388) dl::Model: +----------------------------+-------------------+----------+[0m
+[0;32mI (1398) dl::Model: | /conv1/Conv                | Conv              | 8168us   |[0m
+[0;32mI (1408) dl::Model: +----------------------------+-------------------+----------+[0m
+[0;32mI (1418) dl::Model: | /layer2/conv1/Conv         | Conv              | 7097us   |[0m
+[0;32mI (1418) dl::Model: +----------------------------+-------------------+----------+[0m
+[0;32mI (1428) dl::Model: | /avgpool/GlobalAveragePool | GlobalAveragePool | 2486us   |[0m
+[0;32mI (1438) dl::Model: +----------------------------+-------------------+----------+[0m
+[0;32mI (1438) dl::Model: | /fc/Gemm                   | Gemm              | 343us    |[0m
+[0;32mI (1448) dl::Model: +----------------------------+-------------------+----------+[0m
+[0;32mI (1458) dl::Model: | PPQ_Operation_0            | Transpose         | 150us    |[0m
+[0;32mI (1468) dl::Model: +----------------------------+-------------------+----------+[0m
+[0;32mI (1468) dl::Model: | /Flatten                   | Flatten           | 16us     |[0m
+[0;32mI (1478) dl::Model: +----------------------------+-------------------+----------+[0m
+
+[0;32mI (1488) BENCHMARK-DL: Inizio sessione per modalità: AUTO[0m
+Mode: AUTO
+Iterations: 20
+Avg_Time_ms: 210.93
+Min_Time_ms: 210.93
+Max_Time_ms: 210.94
+[0;32mI (7998) BENCHMARK-DL: Inizio sessione per modalità: SINGLE_CORE[0m
+Mode: SINGLE_CORE
+Iterations: 20
+Avg_Time_ms: 210.95
+Min_Time_ms: 210.94
+Max_Time_ms: 210.95
+[0;32mI (14508) BENCHMARK-DL: Inizio sessione per modalità: MULTI_CORE[0m
+Mode: MULTI_CORE
+Iterations: 20
+Avg_Time_ms: 141.86
+Min_Time_ms: 141.82
+Max_Time_ms: 141.87
+[0;32mI (18928) BENCHMARK-DL: Benchmark completato.[0m
+[0;32mI (18928) main_task: Returned from app_main()[0m
+[0;32mI (803) esp_psram: SPI SRAM memory test OK[0m
+[0;32mI (812) cpu_start: Pro cpu start user code[0m
+[0;32mI (812) cpu_start: cpu freq: 240000000 Hz[0m
+[0;32mI (812) app_init: Application information:[0m
+[0;32mI (812) app_init: Project name:     dl_benchmark[0m
+[0;32mI (817) app_init: App version:      1[0m
+[0;32mI (820) app_init: Compile time:     Jan  7 2026 19:23:55[0m
+[0;32mI (825) app_init: ELF file SHA256:  4fd762006...[0m
+[0;32mI (829) app_init: ESP-IDF:          v5.5.1-dirty[0m
+[0;32mI (834) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (837) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (841) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (845) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (852) heap_init: At 3FC992D8 len 00050438 (321 KiB): RAM[0m
+[0;32mI (857) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (862) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (867) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (872) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (880) spi_flash: detected chip: boya[0m
+[0;32mI (882) spi_flash: flash io: dio[0m
+[0;32mI (886) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (892) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (899) main_task: Started on CPU0[0m
+[0;32mI (929) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations[0m
+[0;32mI (929) main_task: Calling app_main()[0m
+
+============================================================
+                  CHIP SPECIFICATIONS (ESP-DL)              
+============================================================
+Model             : ESP32-S3
+Cores             : 2
+CPU Frequency     : 240 MHz
+Flash Size        : 16 MB
+PSRAM Size        : 8 MB
+Internal RAM      : 414 KB
+============================================================
+
+[0;32mI (989) BENCHMARK-DL: Model Loaded. Input Shape: [1, 96, 96, 3][0m
+
+[0;32mI (989) dl::Model: model:main_graph, version:0[0m
+[0;32mI (989) dl::Model: MODEL LOCATION IN FLASH RODATA[0m
+[0;32mI (989) dl::Model: +----------------+--------------+----------+-------------+[0m
+[0;32mI (999) dl::Model: |                     memory summary                     |[0m
+[0;32mI (1009) dl::Model: +----------------+--------------+----------+-------------+[0m
+[0;32mI (1009) dl::Model: |                | internal RAM | PSRAM    | FLASH       |[0m
+[0;32mI (1019) dl::Model: +----------------+--------------+----------+-------------+[0m
+[0;32mI (1029) dl::Model: | fbs_model      |              |          | 81.91KB     |[0m
+[0;32mI (1039) dl::Model: |  -- parameter  |              |          |  -- 74.39KB |[0m
+[0;32mI (1039) dl::Model: +----------------+--------------+----------+-------------+[0m
+[0;32mI (1049) dl::Model: | parameter_copy |              | 74.39KB  |             |[0m
+[0;32mI (1059) dl::Model: +----------------+--------------+----------+-------------+[0m
+[0;32mI (1059) dl::Model: | variable       |              | 171.00KB |             |[0m
+[0;32mI (1069) dl::Model: +----------------+--------------+----------+-------------+[0m
+[0;32mI (1079) dl::Model: | others         | 3.28KB       | 1.98KB   |             |[0m
+[0;32mI (1079) dl::Model: +----------------+--------------+----------+-------------+[0m
+[0;32mI (1089) dl::Model: | total          | 3.28KB       | 247.38KB | 81.91KB     |[0m
+[0;32mI (1099) dl::Model: +----------------+--------------+----------+-------------+[0m
+
+[0;32mI (1319) dl::Model: +----------------------------+-------------------+----------+[0m
+[0;32mI (1319) dl::Model: |                      module summary                       |[0m
+[0;32mI (1319) dl::Model: +----------------------------+-------------------+----------+[0m
+[0;32mI (1329) dl::Model: | name                       | type              | latency  |[0m
+[0;32mI (1339) dl::Model: +----------------------------+-------------------+----------+[0m
+[0;32mI (1339) dl::Model: | total                      |                   | 211658us |[0m
+[0;32mI (1349) dl::Model: +----------------------------+-------------------+----------+[0m
+[0;32mI (1359) dl::Model: | /layer2/conv2/Conv         | Conv              | 173564us |[0m
+[0;32mI (1359) dl::Model: +----------------------------+-------------------+----------+[0m
+[0;32mI (1369) dl::Model: | /layer1/conv1/Conv         | Conv              | 10011us  |[0m
+[0;32mI (1379) dl::Model: +----------------------------+-------------------+----------+[0m
+[0;32mI (1389) dl::Model: | /layer1/conv2/Conv         | Conv              | 9823us   |[0m
+[0;32mI (1389) dl::Model: +----------------------------+-------------------+----------+[0m
+[0;32mI (1399) dl::Model: | /conv1/Conv                | Conv              | 8169us   |[0m
+[0;32mI (1409) dl::Model: +----------------------------+-------------------+----------+[0m
+[0;32mI (1419) dl::Model: | /layer2/conv1/Conv         | Conv              | 7097us   |[0m
+[0;32mI (1419) dl::Model: +----------------------------+-------------------+----------+[0m
+[0;32mI (1429) dl::Model: | /avgpool/GlobalAveragePool | GlobalAveragePool | 2486us   |[0m
+[0;32mI (1439) dl::Model: +----------------------------+-------------------+----------+[0m
+[0;32mI (1439) dl::Model: | /fc/Gemm                   | Gemm              | 343us    |[0m
+[0;32mI (1449) dl::Model: +----------------------------+-------------------+----------+[0m
+[0;32mI (1459) dl::Model: | PPQ_Operation_0            | Transpose         | 150us    |[0m
+[0;32mI (1469) dl::Model: +----------------------------+-------------------+----------+[0m
+[0;32mI (1469) dl::Model: | /Flatten                   | Flatten           | 15us     |[0m
+[0;32mI (1479) dl::Model: +----------------------------+-------------------+----------+[0m
+
+[0;32mI (1489) BENCHMARK-DL: Inizio sessione per modalità: AUTO[0m
+Mode: AUTO
+Iterations: 20
+Avg_Time_ms: 210.93
+Min_Time_ms: 210.93
+Max_Time_ms: 210.94
+[0;32mI (7999) BENCHMARK-DL: Inizio sessione per modalità: SINGLE_CORE[0m
+Mode: SINGLE_CORE
+Iterations: 20
+Avg_Time_ms: 210.95
+Min_Time_ms: 210.94
+Max_Time_ms: 210.95
+[0;32mI (14509) BENCHMARK-DL: Inizio sessione per modalità: MULTI_CORE[0m
+Mode: MULTI_CORE
+Iterations: 20
+Avg_Time_ms: 141.86
+Min_Time_ms: 141.81
+Max_Time_ms: 141.87
+[0;32mI (18919) BENCHMARK-DL: Benchmark completato.[0m
+[0;32mI (18919) main_task: Returned from app_main()[0m

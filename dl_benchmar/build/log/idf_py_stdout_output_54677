@@ -1,0 +1,336 @@
+Command: /home/steve/.espressif/python_env/idf5.5_py3.12_env/bin/python /home/steve/esp/v5.5.1/esp-idf/tools/idf_monitor.py -p /dev/ttyACM0 -b 115200 --toolchain-prefix xtensa-esp32s3-elf- --target esp32s3 --revision 0 /home/steve/esp/get_started/benchMarks/dl_benchmar/build/dl_benchmark.elf /home/steve/esp/get_started/benchMarks/dl_benchmar/build/bootloader/bootloader.elf -m '/home/steve/.espressif/python_env/idf5.5_py3.12_env/bin/python' '/home/steve/esp/v5.5.1/esp-idf/tools/idf.py'
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+[0;32mI (24) boot: ESP-IDF v5.5.1-dirty 2nd stage bootloader[0m
+[0;32mI (25) boot: compile time Jan  7 2026 19:24:32[0m
+[0;32mI (25) boot: Multicore bootloader[0m
+[0;32mI (25) boot: chip revision: v0.2[0m
+[0;32mI (28) boot: efuse block revision: v1.3[0m
+[0;32mI (32) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (36) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (39) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (43) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (50) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 factory          factory app      00 00 00010000 007d0000[0m
+[0;32mI (63) boot: End of partition table[0m
+[0;32mI (67) esp_image: segment 0: paddr=00010020 vaddr=3c100020 size=2365f8h (2319864) map[0m
+[0;32mI (483) esp_image: segment 1: paddr=00246620 vaddr=3fc94400 size=03260h ( 12896) load[0m
+[0;32mI (486) esp_image: segment 2: paddr=00249888 vaddr=40374000 size=06790h ( 26512) load[0m
+[0;32mI (492) esp_image: segment 3: paddr=00250020 vaddr=42000020 size=f2e28h (994856) map[0m
+[0;32mI (669) esp_image: segment 4: paddr=00342e50 vaddr=4037a790 size=09c0ch ( 39948) load[0m
+[0;32mI (678) esp_image: segment 5: paddr=0034ca64 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (685) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (685) boot: Disabling RNG early entropy source...[0m
+[0;32mI (696) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (696) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (696) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (698) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (703) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (707) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (711) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (716) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (721) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (725) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (731) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (735) MSPI Timing: PSRAM timing tuning index: 5[0m
+[0;32mI (739) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (743) esp_psram: Speed: 80MHz[0m
+[0;32mI (746) cpu_start: Multicore app[0m
+[0;32mI (1162) esp_psram: SPI SRAM memory test OK[0m
+[0;32mI (1171) cpu_start: Pro cpu start user code[0m
+[0;32mI (1171) cpu_start: cpu freq: 240000000 Hz[0m
+[0;32mI (1171) app_init: Application information:[0m
+[0;32mI (1171) app_init: Project name:     dl_benchmark[0m
+[0;32mI (1176) app_init: App version:      1[0m
+[0;32mI (1179) app_init: Compile time:     Jan  7 2026 19:23:55[0m
+[0;32mI (1184) app_init: ELF file SHA256:  b3c2e09db...[0m
+[0;32mI (1189) app_init: ESP-IDF:          v5.5.1-dirty[0m
+[0;32mI (1193) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (1197) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (1201) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (1205) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (1211) heap_init: At 3FC992D8 len 00050438 (321 KiB): RAM[0m
+[0;32mI (1216) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (1222) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (1227) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (1233) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (1240) spi_flash: detected chip: boya[0m
+[0;32mI (1243) spi_flash: flash io: dio[0m
+[0;32mI (1246) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (1252) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (1259) main_task: Started on CPU0[0m
+[0;32mI (1289) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations[0m
+[0;32mI (1289) main_task: Calling app_main()[0m
+
+============================================================
+                  CHIP SPECIFICATIONS (ESP-DL)              
+============================================================
+Model             : ESP32-S3
+Cores             : 2
+CPU Frequency     : 240 MHz
+Flash Size        : 16 MB
+PSRAM Size        : 8 MB
+Internal RAM      : 414 KB
+============================================================
+
+[0;32mI (1689) BENCHMARK-DL: Model Loaded. Input Shape: [1, 96, 96, 3][0m
+
+[0;32mI (1689) dl::Model: model:main_graph, version:0[0m
+[0;32mI (1689) dl::Model: MODEL LOCATION IN FLASH RODATA[0m
+[0;32mI (1689) dl::Model: +----------------+--------------+-----------+---------------+[0m
+[0;32mI (1699) dl::Model: |                      memory summary                       |[0m
+[0;32mI (1709) dl::Model: +----------------+--------------+-----------+---------------+[0m
+[0;32mI (1719) dl::Model: |                | internal RAM | PSRAM     | FLASH         |[0m
+[0;32mI (1719) dl::Model: +----------------+--------------+-----------+---------------+[0m
+[0;32mI (1729) dl::Model: | fbs_model      |              |           | 2051.50KB     |[0m
+[0;32mI (1739) dl::Model: |  -- parameter  |              |           |  -- 1944.70KB |[0m
+[0;32mI (1739) dl::Model: +----------------+--------------+-----------+---------------+[0m
+[0;32mI (1749) dl::Model: | parameter_copy |              | 1944.70KB |               |[0m
+[0;32mI (1759) dl::Model: +----------------+--------------+-----------+---------------+[0m
+[0;32mI (1769) dl::Model: | variable       |              | 153.00KB  |               |[0m
+[0;32mI (1769) dl::Model: +----------------+--------------+-----------+---------------+[0m
+[0;32mI (1779) dl::Model: | others         | 40.38KB      | 35.22KB   |               |[0m
+[0;32mI (1789) dl::Model: +----------------+--------------+-----------+---------------+[0m
+[0;32mI (1789) dl::Model: | total          | 40.38KB      | 2132.92KB | 2051.50KB     |[0m
+[0;32mI (1799) dl::Model: +----------------+--------------+-----------+---------------+[0m
+
+[0;32mI (1999) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (1999) dl::Model: |                                 module summary                                 |[0m
+[0;32mI (2009) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2019) dl::Model: | name                                            | type              | latency  |[0m
+[0;32mI (2029) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2039) dl::Model: | total                                           |                   | 175592us |[0m
+[0;32mI (2049) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2049) dl::Model: | /features/features.18/features.18.0/Conv        | Conv              | 31230us  |[0m
+[0;32mI (2059) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2069) dl::Model: | /classifier/classifier.0/Gemm                   | Gemm              | 22068us  |[0m
+[0;32mI (2079) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2089) dl::Model: | /features/features.17/conv/conv.2/Conv          | Conv              | 11665us  |[0m
+[0;32mI (2099) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2109) dl::Model: | /features/features.2/conv/conv.0/conv.0.2/Clip  | Clip              | 7238us   |[0m
+[0;32mI (2119) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2129) dl::Model: | /features/features.1/conv/conv.1/Conv           | Conv              | 5342us   |[0m
+[0;32mI (2139) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2139) dl::Model: | /features/features.17/conv/conv.0/conv.0.0/Conv | Conv              | 5240us   |[0m
+[0;32mI (2149) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2159) dl::Model: | /features/features.16/conv/conv.0/conv.0.0/Conv | Conv              | 5024us   |[0m
+[0;32mI (2169) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2179) dl::Model: | /features/features.15/conv/conv.0/conv.0.0/Conv | Conv              | 4911us   |[0m
+[0;32mI (2189) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2199) dl::Model: | /features/features.0/features.0.0/Conv          | Conv              | 4831us   |[0m
+[0;32mI (2209) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2219) dl::Model: | /features/features.15/conv/conv.2/Conv          | Conv              | 4746us   |[0m
+[0;32mI (2229) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2229) dl::Model: | /features/features.16/conv/conv.2/Conv          | Conv              | 4717us   |[0m
+[0;32mI (2239) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2249) dl::Model: | /features/features.2/conv/conv.0/conv.0.0/Conv  | Conv              | 4664us   |[0m
+[0;32mI (2259) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2269) dl::Model: | /features/features.4/conv/conv.0/conv.0.2/Clip  | Clip              | 3627us   |[0m
+[0;32mI (2279) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2289) dl::Model: | /features/features.3/conv/conv.1/conv.1.2/Clip  | Clip              | 3626us   |[0m
+[0;32mI (2299) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2309) dl::Model: | /features/features.3/conv/conv.0/conv.0.2/Clip  | Clip              | 3618us   |[0m
+[0;32mI (2319) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2319) dl::Model: | /features/features.2/conv/conv.1/conv.1.0/Conv  | Conv              | 3171us   |[0m
+[0;32mI (2329) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2339) dl::Model: | /features/features.3/conv/conv.1/conv.1.0/Conv  | Conv              | 2902us   |[0m
+[0;32mI (2349) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2359) dl::Model: | /features/features.1/conv/conv.0/conv.0.0/Conv  | Conv              | 2478us   |[0m
+[0;32mI (2369) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2379) dl::Model: | /features/features.0/features.0.2/Clip          | Clip              | 2435us   |[0m
+[0;32mI (2389) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2399) dl::Model: | /features/features.1/conv/conv.0/conv.0.2/Clip  | Clip              | 2418us   |[0m
+[0;32mI (2409) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2419) dl::Model: | /features/features.3/conv/conv.0/conv.0.0/Conv  | Conv              | 1847us   |[0m
+[0;32mI (2419) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2429) dl::Model: | /features/features.4/conv/conv.1/conv.1.0/Conv  | Conv              | 1802us   |[0m
+[0;32mI (2439) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2449) dl::Model: | /features/features.2/conv/conv.1/conv.1.2/Clip  | Clip              | 1789us   |[0m
+[0;32mI (2459) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2469) dl::Model: | /features/features.3/conv/conv.2/Conv           | Conv              | 1768us   |[0m
+[0;32mI (2479) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2489) dl::Model: | /features/features.4/conv/conv.0/conv.0.0/Conv  | Conv              | 1746us   |[0m
+[0;32mI (2499) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2509) dl::Model: | /GlobalAveragePool                              | GlobalAveragePool | 1286us   |[0m
+[0;32mI (2509) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2519) dl::Model: | /features/features.4/conv/conv.1/conv.1.2/Clip  | Clip              | 847us    |[0m
+[0;32mI (2529) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2539) dl::Model: | /features/features.7/conv/conv.0/conv.0.2/Clip  | Clip              | 770us    |[0m
+[0;32mI (2549) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2559) dl::Model: | /features/features.6/conv/conv.1/conv.1.2/Clip  | Clip              | 766us    |[0m
+[0;32mI (2569) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2579) dl::Model: | /features/features.12/conv/conv.0/conv.0.0/Conv | Conv              | 764us    |[0m
+[0;32mI (2589) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2599) dl::Model: | /features/features.6/conv/conv.0/conv.0.2/Clip  | Clip              | 761us    |[0m
+[0;32mI (2599) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2609) dl::Model: | /features/features.5/conv/conv.1/conv.1.2/Clip  | Clip              | 760us    |[0m
+[0;32mI (2619) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2629) dl::Model: | /features/features.5/conv/conv.0/conv.0.2/Clip  | Clip              | 758us    |[0m
+[0;32mI (2639) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2649) dl::Model: | /features/features.18/features.18.2/Clip        | Clip              | 756us    |[0m
+[0;32mI (2659) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2669) dl::Model: | PPQ_Operation_1                                 | Transpose         | 722us    |[0m
+[0;32mI (2679) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2689) dl::Model: | /features/features.14/conv/conv.0/conv.0.0/Conv | Conv              | 706us    |[0m
+[0;32mI (2689) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2699) dl::Model: | /features/features.13/conv/conv.0/conv.0.0/Conv | Conv              | 706us    |[0m
+[0;32mI (2709) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2719) dl::Model: | /features/features.14/conv/conv.2/Conv          | Conv              | 654us    |[0m
+[0;32mI (2729) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2739) dl::Model: | /features/features.12/conv/conv.0/conv.0.2/Clip | Clip              | 609us    |[0m
+[0;32mI (2749) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2759) dl::Model: | /features/features.2/conv/conv.2/Conv           | Conv              | 600us    |[0m
+[0;32mI (2769) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2779) dl::Model: | /features/features.13/conv/conv.0/conv.0.2/Clip | Clip              | 574us    |[0m
+[0;32mI (2789) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2789) dl::Model: | /features/features.14/conv/conv.0/conv.0.2/Clip | Clip              | 572us    |[0m
+[0;32mI (2799) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2809) dl::Model: | /features/features.12/conv/conv.1/conv.1.2/Clip | Clip              | 572us    |[0m
+[0;32mI (2819) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2829) dl::Model: | /features/features.13/conv/conv.1/conv.1.2/Clip | Clip              | 570us    |[0m
+[0;32mI (2839) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2849) dl::Model: | /features/features.13/conv/conv.2/Conv          | Conv              | 536us    |[0m
+[0;32mI (2859) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2869) dl::Model: | /features/features.12/conv/conv.2/Conv          | Conv              | 529us    |[0m
+[0;32mI (2879) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2879) dl::Model: | /features/features.3/Add                        | Add               | 467us    |[0m
+[0;32mI (2889) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2899) dl::Model: | /features/features.6/conv/conv.1/conv.1.0/Conv  | Conv              | 454us    |[0m
+[0;32mI (2909) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2919) dl::Model: | /features/features.5/conv/conv.1/conv.1.0/Conv  | Conv              | 447us    |[0m
+[0;32mI (2929) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2939) dl::Model: | /features/features.13/conv/conv.1/conv.1.0/Conv | Conv              | 435us    |[0m
+[0;32mI (2949) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2959) dl::Model: | /features/features.7/conv/conv.0/conv.0.0/Conv  | Conv              | 428us    |[0m
+[0;32mI (2969) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2969) dl::Model: | /features/features.12/conv/conv.1/conv.1.0/Conv | Conv              | 419us    |[0m
+[0;32mI (2979) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (2989) dl::Model: | /features/features.6/conv/conv.0/conv.0.0/Conv  | Conv              | 411us    |[0m
+[0;32mI (2999) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3009) dl::Model: | /features/features.11/conv/conv.2/Conv          | Conv              | 403us    |[0m
+[0;32mI (3019) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3029) dl::Model: | /features/features.5/conv/conv.0/conv.0.0/Conv  | Conv              | 399us    |[0m
+[0;32mI (3039) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3049) dl::Model: | /features/features.9/conv/conv.0/conv.0.0/Conv  | Conv              | 386us    |[0m
+[0;32mI (3059) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3069) dl::Model: | /features/features.11/conv/conv.0/conv.0.0/Conv | Conv              | 386us    |[0m
+[0;32mI (3069) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3079) dl::Model: | /features/features.10/conv/conv.1/conv.1.2/Clip | Clip              | 384us    |[0m
+[0;32mI (3089) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3099) dl::Model: | /features/features.8/conv/conv.0/conv.0.2/Clip  | Clip              | 384us    |[0m
+[0;32mI (3109) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3119) dl::Model: | /features/features.11/conv/conv.0/conv.0.2/Clip | Clip              | 383us    |[0m
+[0;32mI (3129) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3139) dl::Model: | /features/features.11/conv/conv.1/conv.1.2/Clip | Clip              | 383us    |[0m
+[0;32mI (3149) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3159) dl::Model: | /features/features.9/conv/conv.1/conv.1.2/Clip  | Clip              | 383us    |[0m
+[0;32mI (3159) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3169) dl::Model: | /features/features.8/conv/conv.1/conv.1.2/Clip  | Clip              | 382us    |[0m
+[0;32mI (3179) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3189) dl::Model: | /features/features.9/conv/conv.0/conv.0.2/Clip  | Clip              | 382us    |[0m
+[0;32mI (3199) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3209) dl::Model: | /features/features.10/conv/conv.0/conv.0.2/Clip | Clip              | 381us    |[0m
+[0;32mI (3219) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3229) dl::Model: | /features/features.8/conv/conv.0/conv.0.0/Conv  | Conv              | 373us    |[0m
+[0;32mI (3239) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3249) dl::Model: | /features/features.10/conv/conv.0/conv.0.0/Conv | Conv              | 357us    |[0m
+[0;32mI (3249) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3259) dl::Model: | /features/features.16/conv/conv.1/conv.1.0/Conv | Conv              | 347us    |[0m
+[0;32mI (3269) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3279) dl::Model: | /features/features.17/conv/conv.1/conv.1.0/Conv | Conv              | 338us    |[0m
+[0;32mI (3289) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3299) dl::Model: | /features/features.15/conv/conv.1/conv.1.0/Conv | Conv              | 326us    |[0m
+[0;32mI (3309) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3319) dl::Model: | /features/features.8/conv/conv.1/conv.1.0/Conv  | Conv              | 325us    |[0m
+[0;32mI (3329) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3339) dl::Model: | /features/features.9/conv/conv.1/conv.1.0/Conv  | Conv              | 306us    |[0m
+[0;32mI (3339) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3349) dl::Model: | /features/features.8/conv/conv.2/Conv           | Conv              | 305us    |[0m
+[0;32mI (3359) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3369) dl::Model: | /features/features.11/conv/conv.1/conv.1.0/Conv | Conv              | 299us    |[0m
+[0;32mI (3379) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3389) dl::Model: | /features/features.9/conv/conv.2/Conv           | Conv              | 298us    |[0m
+[0;32mI (3399) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3409) dl::Model: | /features/features.10/conv/conv.1/conv.1.0/Conv | Conv              | 296us    |[0m
+[0;32mI (3419) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3429) dl::Model: | /features/features.10/conv/conv.2/Conv          | Conv              | 296us    |[0m
+[0;32mI (3439) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3439) dl::Model: | /features/features.16/conv/conv.0/conv.0.2/Clip | Clip              | 289us    |[0m
+[0;32mI (3449) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3459) dl::Model: | /features/features.17/conv/conv.0/conv.0.2/Clip | Clip              | 288us    |[0m
+[0;32mI (3469) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3479) dl::Model: | /features/features.15/conv/conv.0/conv.0.2/Clip | Clip              | 285us    |[0m
+[0;32mI (3489) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3499) dl::Model: | PPQ_Operation_0                                 | RequantizeLinear  | 272us    |[0m
+[0;32mI (3509) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3519) dl::Model: | /features/features.7/conv/conv.1/conv.1.0/Conv  | Conv              | 247us    |[0m
+[0;32mI (3529) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3529) dl::Model: | /features/features.15/conv/conv.1/conv.1.2/Clip | Clip              | 240us    |[0m
+[0;32mI (3539) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3549) dl::Model: | /features/features.17/conv/conv.1/conv.1.2/Clip | Clip              | 239us    |[0m
+[0;32mI (3559) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3569) dl::Model: | /features/features.16/conv/conv.1/conv.1.2/Clip | Clip              | 238us    |[0m
+[0;32mI (3579) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3589) dl::Model: | /features/features.4/conv/conv.2/Conv           | Conv              | 231us    |[0m
+[0;32mI (3599) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3609) dl::Model: | /features/features.6/conv/conv.2/Conv           | Conv              | 228us    |[0m
+[0;32mI (3619) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3619) dl::Model: | /features/features.14/conv/conv.1/conv.1.0/Conv | Conv              | 223us    |[0m
+[0;32mI (3629) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3639) dl::Model: | /features/features.5/conv/conv.2/Conv           | Conv              | 222us    |[0m
+[0;32mI (3649) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3659) dl::Model: | /features/features.7/conv/conv.1/conv.1.2/Clip  | Clip              | 193us    |[0m
+[0;32mI (3669) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3679) dl::Model: | /features/features.7/conv/conv.2/Conv           | Conv              | 179us    |[0m
+[0;32mI (3689) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3699) dl::Model: | /features/features.14/conv/conv.1/conv.1.2/Clip | Clip              | 146us    |[0m
+[0;32mI (3709) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3719) dl::Model: | /features/features.5/Add                        | Add               | 124us    |[0m
+[0;32mI (3719) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3729) dl::Model: | /features/features.13/Add                       | Add               | 100us    |[0m
+[0;32mI (3739) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3749) dl::Model: | /features/features.12/Add                       | Add               | 98us     |[0m
+[0;32mI (3759) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3769) dl::Model: | /features/features.15/Add                       | Add               | 85us     |[0m
+[0;32mI (3779) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3789) dl::Model: | /features/features.10/Add                       | Add               | 79us     |[0m
+[0;32mI (3799) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3809) dl::Model: | /features/features.8/Add                        | Add               | 78us     |[0m
+[0;32mI (3809) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3819) dl::Model: | /features/features.16/Add                       | Add               | 78us     |[0m
+[0;32mI (3829) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3839) dl::Model: | /features/features.6/Add                        | Add               | 75us     |[0m
+[0;32mI (3849) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3859) dl::Model: | /features/features.9/Add                        | Add               | 57us     |[0m
+[0;32mI (3869) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+[0;32mI (3879) dl::Model: | /Flatten                                        | Flatten           | 14us     |[0m
+[0;32mI (3889) dl::Model: +-------------------------------------------------+-------------------+----------+[0m
+
+[0;32mI (3899) BENCHMARK-DL: Inizio sessione per modalità: AUTO[0m
+Mode: AUTO
+Iterations: 20
+Avg_Time_ms: 171.36
+Min_Time_ms: 171.34
+Max_Time_ms: 171.37
+[0;32mI (9219) BENCHMARK-DL: Inizio sessione per modalità: SINGLE_CORE[0m
+Mode: SINGLE_CORE
+Iterations: 20
+Avg_Time_ms: 171.35
+Min_Time_ms: 171.34
+Max_Time_ms: 171.36
+[0;32mI (14529) BENCHMARK-DL: Inizio sessione per modalità: MULTI_CORE[0m
+Mode: MULTI_CORE
+Iterations: 20
+Avg_Time_ms: 167.97
+Min_Time_ms: 167.93
+Max_Time_ms: 168.00
+[0;32mI (19619) BENCHMARK-DL: Benchmark completato.[0m
+[0;32mI (19619) main_task: Returned from app_main()[0m

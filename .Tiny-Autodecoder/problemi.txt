@@ -1,0 +1,153 @@
+in esecuzione in esp DL:
+
+E (984) dl::Model: Do not support InsertZeros, please implement and register it first.
+E (984) BENCHMARK-DL: Errore: Nessun input trovato nel modello!
+
+I (984) dl::Model: model:main_graph, version:0
+I (984) dl::Model: MODEL LOCATION IN FLASH RODATA
+I (994) dl::Model: +----------------+--------------+---------+-------------+
+I (994) dl::Model: |                    memory summary                     |
+I (1004) dl::Model: +----------------+--------------+---------+-------------+
+I (1014) dl::Model: |                | internal RAM | PSRAM   | FLASH       |
+I (1014) dl::Model: +----------------+--------------+---------+-------------+
+I (1024) dl::Model: | fbs_model      |              |         | 192.00KB    |
+I (1034) dl::Model: |  -- parameter  |              |         |  -- 91.72KB |
+I (1034) dl::Model: +----------------+--------------+---------+-------------+
+I (1044) dl::Model: | parameter_copy |              | 91.72KB |             |
+I (1054) dl::Model: +----------------+--------------+---------+-------------+
+I (1064) dl::Model: | variable       |              |         |             |
+I (1064) dl::Model: +----------------+--------------+---------+-------------+
+I (1074) dl::Model: | others         | 3.64KB       | 0.64KB  |             |
+I (1084) dl::Model: +----------------+--------------+---------+-------------+
+I (1084) dl::Model: | total          | 3.64KB       | 92.36KB | 192.00KB    |
+I (1094) dl::Model: +----------------+--------------+---------+-------------+
+
+
+assert failed: std::map<std::__cxx11::basic_string<char>, dl::module_info> dl::Model::get_module_info() dl_model_base.cpp:515 (sorted_nodes.size() == m_execution_plan.size())
+
+
+Backtrace: 0x4037ba69:0x3fcaab00 0x4037ba35:0x3fcaab20 0x40381f01:0x3fcaab40 0x420265ba:0x3fcaac60 0x4203c3c3:0x3fcaad20 0x4200a1ba:0x3fcaad80 0x420f238f:0x3fcaadd0
+--- 0x4037ba69: panic_abort at /home/steve/esp/v5.5.1/esp-idf/components/esp_system/panic.c:469
+--- 0x4037ba35: esp_system_abort at /home/steve/esp/v5.5.1/esp-idf/components/esp_system/port/esp_system_chip.c:87
+--- 0x40381f01: __assert_func at /home/steve/esp/v5.5.1/esp-idf/components/newlib/src/assert.c:80
+--- 0x420265ba: dl::Model::get_module_info[abi:cxx11]() at /home/steve/esp/get_started/benchMarks/dl_benchmar/managed_components/espressif__esp-dl/dl/model/src/dl_model_base.cpp:515
+--- 0x4203c3c3: dl::Model::profile(bool) at /home/steve/esp/get_started/benchMarks/dl_benchmar/managed_components/espressif__esp-dl/dl/model/src/dl_model_base.cpp:752
+--- 0x4200a1ba: app_main at /home/steve/esp/get_started/benchMarks/dl_benchmar/main/dl_benchmark.cpp:126
+--- 0x420f238f: main_task at /home/steve/esp/v5.5.1/esp-idf/components/freertos/app_startup.c:208
+
+
+
+
+TFLITE:
+
+Mentre invece con tflite ho dovuto aggiungere un tot di operatori:
+resolver.AddShape();
+resolver.AddStridedSlice();
+resolver.AddPack();
+resolver.AddTransposeConv();
+resolver.AddLogistic();
+
+ma fatto questo runna, con risultati scarsi...mooooolto scarsi ci sta mettendo un sacco
+ho capito che si sta bloccando e non penso abbia voglia di funzionare, non ne so il motivo e penso non indagherò più di tanto
+
+
+
+=========================================================================================================
+ORA PROVO AD USARE I NUOVI SCRIPT FORNITI DA GEMINI CHE DOVREBBERO RISOLVERE IL PROBLEMA SORTO CON ESP-DL
+=========================================================================================================
+
+La soluzione proposta è questa:
+
+L'errore è chiarissimo e purtroppo è un classico quando si lavora con acceleratori hardware e operazioni di "Upsampling".
+
+Il Problema: L'errore E (984) dl::Model: Do not support InsertZeros indica che ESP-DL non supporta nativamente l'operatore ConvTranspose2d (Deconvoluzione) nel modo in cui è stato esportato da PyTorch/ONNX. Matematicamente, la deconvoluzione "sparge" i pixel e riempie i buchi con zeri (InsertZeros) prima di applicare il filtro. ESP-DL non ha implementato questo specifico passaggio intermedio (o l'operatore atomico).
+
+La Soluzione "Industry Standard": Resize-Convolution Invece di usare la ConvTranspose2d (che è pesante e spesso crea artefatti visivi a scacchiera), nel mondo embedded si usa la tecnica Upsample + Conv2D standard.
+
+    Upsample (Nearest Neighbor): Raddoppi la dimensione dell'immagine copiando i pixel (costo computazionale quasi nullo, solo memoria).
+
+    Conv2D: Applichi una convoluzione standard per "lisciare" e apprendere le features.
+
+Questa combinazione è supportata al 100% sia da TFLite che da ESP-DL (perché usa solo Conv2D standard) ed è perfetta per il tuo benchmark.
+
+
+
+========================
+         ESP-DL
+========================
+
+ho runnato il nuovo script ma ora la quantizzazione (ppq) mi dice:
+
+Avvio quantizzazione ESP-PPQ...
+[11:09:13] ConvTranspose Decomposition Pass Running ... Finished.
+[WARNING][PPQ][2026-01-12 11:09:13]:  Unexpected input value of operation /decoder/decoder.0/Resize, recieving "None" at its input 1
+[WARNING][PPQ][2026-01-12 11:09:13]:  Unexpected input value of operation /decoder/decoder.4/Resize, recieving "None" at its input 1
+[WARNING][PPQ][2026-01-12 11:09:13]:  Unexpected input value of operation /decoder/decoder.8/Resize, recieving "None" at its input 1
+
+poi...
+
+[INFO][ESPDL][2026-01-12 11:09:15]:  Skip  because it's not exportable
+[INFO][ESPDL][2026-01-12 11:09:15]:  Skip PPQ_Variable_2 because it's not exportable
+[INFO][ESPDL][2026-01-12 11:09:15]:  Skip  because it's not exportable
+[INFO][ESPDL][2026-01-12 11:09:15]:  Skip PPQ_Variable_3 because it's not exportable
+[INFO][ESPDL][2026-01-12 11:09:15]:  Skip  because it's not exportable
+[INFO][ESPDL][2026-01-12 11:09:15]:  Skip PPQ_Variable_4 because it's not exportable
+[INFO][ESPDL][2026-01-12 11:09:15]:  Skip  because it's not exportable
+[INFO][ESPDL][2026-01-12 11:09:15]:  Skip PPQ_Variable_2 because it's not exportable
+[INFO][ESPDL][2026-01-12 11:09:15]:  Skip  because it's not exportable
+[INFO][ESPDL][2026-01-12 11:09:15]:  Skip PPQ_Variable_3 because it's not exportable
+[INFO][ESPDL][2026-01-12 11:09:15]:  Skip  because it's not exportable
+[INFO][ESPDL][2026-01-12 11:09:15]:  Skip PPQ_Variable_4 because it's not exportable
+[INFO][ESPDL][2026-01-12 11:09:15]:  Skip  because it's not exportable
+[INFO][ESPDL][2026-01-12 11:09:15]:  Skip PPQ_Variable_2 because it's not exportable
+[INFO][ESPDL][2026-01-12 11:09:15]:  Skip  because it's not exportable
+[INFO][ESPDL][2026-01-12 11:09:15]:  Skip PPQ_Variable_3 because it's not exportable
+[INFO][ESPDL][2026-01-12 11:09:15]:  Skip  because it's not exportable
+[INFO][ESPDL][2026-01-12 11:09:15]:  Skip PPQ_Variable_4 because it's not exportable
+[INFO][ESPDL][2026-01-12 11:09:15]:  Skip  because it's not exportable
+[INFO][ESPDL][2026-01-12 11:09:15]:  Skip PPQ_Variable_2 because it's not exportable
+[INFO][ESPDL][2026-01-12 11:09:15]:  Skip  because it's not exportable
+[INFO][ESPDL][2026-01-12 11:09:15]:  Skip PPQ_Variable_3 because it's not exportable
+[INFO][ESPDL][2026-01-12 11:09:15]:  Skip  because it's not exportable
+[INFO][ESPDL][2026-01-12 11:09:15]:  Skip PPQ_Variable_4 because it's not exportable
+
+ma comunque ha runnato senza problemi con tempi lunghini....
+
+================
+     tflite
+================
+
+con il nuovo script non ha dato problemi ha runnato un po' lentino
+
+
+
+
+
+
+--------------ANALISI GEMINI---------------------
+Autoencoder: Discrepanza nell'ordine dei Layer (Critico)
+
+Tra genera_espdl_1.py e genera_tflite_1.py c'è una differenza nell'ordine di esecuzione delle operazioni che rende i modelli diversi.
+
+    PyTorch (Tuo script): Usi la sequenza standard: Conv -> BatchNorm -> ReLU.
+
+        nn.Conv2d(...), nn.BatchNorm2d(...), nn.ReLU(True)
+
+    Keras (Tuo script): Hai definito l'attivazione dentro la Conv, seguita dalla BN. In Keras questo crea l'ordine: Conv -> ReLU -> BatchNorm.
+
+        x = tf.keras.layers.Conv2D(..., activation='relu')(x) # Conv + Relu
+        x = tf.keras.layers.BatchNormalization()(x)           # Poi BN
+
+
+Impatto sul Benchmark: La fusione dei layer (Layer Fusion) su hardware embedded spesso unisce Conv+BN+ReLU in un unico blocco. L'ordine Conv+ReLU+BN è molto insolito e potrebbe rompere l'ottimizzazione (impedendo la fusione della BN nella Conv), rendendo il modello TFLite ingiustamente più lento e pesante.
+
+Soluzione: Correggi lo script Keras separando l'attivazione:
+
+# Correggi così in genera_tflite_1.py (per ogni layer)
+x = tf.keras.layers.Conv2D(..., activation=None)(x) # Solo Conv
+x = tf.keras.layers.BatchNormalization()(x)         # Poi BN
+x = tf.keras.layers.Activation('relu')(x)           # Infine ReLU
+
+
+
+ho risolto cn la cartella vgg_tiny_correct , li ci sono i risultati da analizzare

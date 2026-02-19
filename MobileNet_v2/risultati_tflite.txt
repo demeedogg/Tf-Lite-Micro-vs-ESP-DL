@@ -1,0 +1,43 @@
+alpha=0.35
+
+============================================================
+                  TFLITE MEMORY PROFILE
+============================================================
+Tensor Arena Size     : 1048576 bytes
+Arena Actual Usage    : 330 308 bytes (31.50%)
+Arena Headroom        : 718268 bytes (Unused/Wasted)
+============================================================
+
+Model_Arena_Used_Bytes: 330308
+System_SPIRAM_Used_KB: 1024
+
+Numero di cicli: 20
+Numero di cicli riscaldamento: 10
+
+Avg_Time_ms: 291.51
+Min_Time_ms: 291.50
+Max_Time_ms: 291.79
+FPS: 3.43
+
+
+
+alpha=0.5
+
+============================================================
+                  TFLITE MEMORY PROFILE
+============================================================
+Tensor Arena Size     : 1048576 bytes
+Arena Actual Usage    : 348 164 bytes (33.20%)
+Arena Headroom        : 700412 bytes (Unused/Wasted)
+============================================================
+
+Model_Arena_Used_Bytes: 348164
+System_SPIRAM_Used_KB: 1024
+
+Numero di cicli: 20
+Numero di cicli riscaldamento: 10
+
+Avg_Time_ms: 376.05
+Min_Time_ms: 376.03
+Max_Time_ms: 376.34
+FPS: 2.66

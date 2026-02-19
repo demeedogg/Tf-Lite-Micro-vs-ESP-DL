@@ -1,0 +1,249 @@
+============================================================
+MobilieNetV1 alpha=0.25 input=96x96
+============================================================
+[questo è stato generato dagli script di prima generazione, quelli che convertivano il formato tflite in onnx e poi in espdl con ppq, ma non mi piaceva perchè rallentava molto le prestazioni di espdl a causa di alcuni layer di conversione di formato (credo che sia per colpa del channel last or channel first)]
+
+
+============================================================
+                  TFLITE MEMORY PROFILE
+============================================================
+Tensor Arena Size     : 262144 bytes
+Arena Actual Usage    : 115268 bytes (43.97%)
+Arena Headroom        : 146876 bytes (Unused/Wasted)
+
+NOTE: 'Arena Actual Usage' is equivalent to ESP-DL 'Peak RAM'.
+============================================================
+
+I (928) TFLITE_BENCH: Warming up (10 rounds)...
+I (2058) TFLITE_BENCH: Running Benchmark (20 iterations)...
+BENCHMARK_START
+Backend: TFLite_Micro
+Model_Arena_Used_Bytes: 115268
+System_SPIRAM_Used_KB: 256 // allocata non usata tutta
+Numero di cicli: 20
+Numero di cicli riscaldamento: 10
+Avg_Time_ms: 112.95
+Min_Time_ms: 112.92
+Max_Time_ms: 113.27
+FPS: 8.85
+BENCHMARK_END
+
+
+============================================================
+MobileNetV1 alpha=0.25 input=96x96
+============================================================
+
+[script in mbn_v1/genera_tflite_1.py la versione genera_tflite (quella da cui ero partito) non runnava per il layer softmax, quindi qua è stato rimosso]
+
+============================================================
+                  TFLITE MEMORY PROFILE
+============================================================
+Tensor Arena Size     : 1048576 bytes
+Arena Actual Usage    : 115076 bytes (10.97%)
+Arena Headroom        : 933500 bytes (Unused/Wasted)
+============================================================
+
+Model_Arena_Used_Bytes: 115076
+System_SPIRAM_Used_KB: 1024
+Numero di cicli: 20
+Numero di cicli riscaldamento: 10
+Avg_Time_ms: 110.47
+Min_Time_ms: 110.45
+Max_Time_ms: 110.86
+FPS: 9.05
+
+
+
+
+
+-espdl:
+
+=========================================================================
+                        MOBILENETV1   0.25  96  int8
+                        (generato con keras e tf2onnx)
+=========================================================================
+
+Numeri di cicli: 20
+Numero di cicli riscaldamento : 10
+
+Mode: AUTO
+Avg_Time_ms: 99.89
+Min_Time_ms: 99.88
+Max_Time_ms: 99.90
+
+Mode: SINGLE_CORE
+Avg_Time_ms: 99.89
+Min_Time_ms: 99.87
+Max_Time_ms: 99.90
+
+Mode: MULTI_CORE
+Avg_Time_ms: 93.53
+Min_Time_ms: 93.51
+Max_Time_ms: 93.55
+
+
+I (1175) BENCHMARK-DL: Model Loaded. Input Shape: [1, 96, 96, 3]
+
+I (1175) dl::Model: model:tf2onnx, version:0
+I (1175) dl::Model: MODEL LOCATION IN FLASH RODATA
+I (1175) dl::Model: +----------------+--------------+----------+--------------+
+I (1185) dl::Model: |                     memory summary                      |
+I (1195) dl::Model: +----------------+--------------+----------+--------------+
+I (1195) dl::Model: |                | internal RAM | PSRAM    | FLASH        |
+I (1205) dl::Model: +----------------+--------------+----------+--------------+
+I (1215) dl::Model: | fbs_model      |              |          | 528.47KB     |
+I (1215) dl::Model: |  -- parameter  |              |          |  -- 464.33KB |
+I (1225) dl::Model: +----------------+--------------+----------+--------------+
+I (1235) dl::Model: | parameter_copy |              | 464.33KB |              |
+I (1245) dl::Model: +----------------+--------------+----------+--------------+
+I (1245) dl::Model: | variable       |              | 216.00KB |              |
+I (1255) dl::Model: +----------------+--------------+----------+--------------+
+I (1265) dl::Model: | others         | 25.50KB      | 23.40KB  |              |
+I (1265) dl::Model: +----------------+--------------+----------+--------------+
+I (1275) dl::Model: | total          | 25.50KB      | 703.73KB | 528.47KB     |
+I (1285) dl::Model: +----------------+--------------+----------+--------------+
+
+I (1405) dl::Model: +--------------------------------------------------+-------------------+----------+
+I (1405) dl::Model: |                                 module summary                                  |
+I (1415) dl::Model: +--------------------------------------------------+-------------------+----------+
+I (1415) dl::Model: | name                                             | type              | latency  |
+I (1425) dl::Model: +--------------------------------------------------+-------------------+----------+
+I (1435) dl::Model: | total                                            |                   | 102261us |
+I (1445) dl::Model: +--------------------------------------------------+-------------------+----------+
+I (1455) dl::Model: | model/conv1/Conv2D                               | Conv              | 16809us  |
+I (1465) dl::Model: +--------------------------------------------------+-------------------+----------+
+I (1475) dl::Model: | model/conv1/Conv2D__6                            | Transpose         | 16279us  |
+I (1485) dl::Model: +--------------------------------------------------+-------------------+----------+
+I (1495) dl::Model: | PPQ_Operation_1                                  | Transpose         | 14379us  |
+I (1505) dl::Model: +--------------------------------------------------+-------------------+----------+
+I (1515) dl::Model: | model/conv_pw_13/Conv2D                          | Conv              | 9936us   |
+I (1515) dl::Model: +--------------------------------------------------+-------------------+----------+
+I (1525) dl::Model: | PPQ_Operation_0                                  | QuantizeLinear    | 9661us   |
+I (1535) dl::Model: +--------------------------------------------------+-------------------+----------+
+
+=========================================================================================
+                        MOBILENETV1   0.25  96  int8
+                             (generato con torch)
+=========================================================================================
+
+Mode: AUTO
+Iterations: 20
+Avg_Time_ms: 48.26
+Min_Time_ms: 48.24
+Max_Time_ms: 48.26
+
+Mode: SINGLE_CORE
+Iterations: 20
+Avg_Time_ms: 48.27
+Min_Time_ms: 48.25
+Max_Time_ms: 48.28
+
+Mode: MULTI_CORE
+Iterations: 20
+Avg_Time_ms: 42.11
+Min_Time_ms: 42.04
+Max_Time_ms: 42.13
+
+I (1118) BENCHMARK-DL: Model Loaded. Input Shape: [1, 96, 96, 3]
+
+I (1118) dl::Model: model:main_graph, version:0
+I (1118) dl::Model: MODEL LOCATION IN FLASH RODATA
+I (1128) dl::Model: +----------------+--------------+----------+--------------+
+I (1128) dl::Model: |                     memory summary                      |
+I (1138) dl::Model: +----------------+--------------+----------+--------------+
+I (1148) dl::Model: |                | internal RAM | PSRAM    | FLASH        |
+I (1158) dl::Model: +----------------+--------------+----------+--------------+
+I (1158) dl::Model: | fbs_model      |              |          | 499.52KB     |
+I (1168) dl::Model: |  -- parameter  |              |          |  -- 467.36KB |
+I (1178) dl::Model: +----------------+--------------+----------+--------------+
+I (1178) dl::Model: | parameter_copy |              | 467.36KB |              |
+I (1188) dl::Model: +----------------+--------------+----------+--------------+
+I (1198) dl::Model: | variable       |              | 54.00KB  |              |
+I (1198) dl::Model: +----------------+--------------+----------+--------------+
+I (1208) dl::Model: | others         | 12.43KB      | 8.14KB   |              |
+I (1218) dl::Model: +----------------+--------------+----------+--------------+
+I (1228) dl::Model: | total          | 12.43KB      | 529.50KB | 499.52KB     |
+I (1228) dl::Model: +----------------+--------------+----------+--------------+
+
+I (1298) dl::Model: +---------------------------------------+-------------------+---------+
+I (1298) dl::Model: |                           module summary                            |
+I (1298) dl::Model: +---------------------------------------+-------------------+---------+
+I (1308) dl::Model: | name                                  | type              | latency |
+I (1318) dl::Model: +---------------------------------------+-------------------+---------+
+I (1328) dl::Model: | total                                 |                   | 50323us |
+I (1328) dl::Model: +---------------------------------------+-------------------+---------+
+I (1338) dl::Model: | /stem/stem.0/Conv                     | Conv              | 17514us |
+I (1348) dl::Model: +---------------------------------------+-------------------+---------+
+I (1358) dl::Model: | /layers.12/pointwise/pointwise.0/Conv | Conv              | 9974us  |
+I (1368) dl::Model: +---------------------------------------+-------------------+---------+
+I (1368) dl::Model: | /fc/Gemm                              | Gemm              | 4854us  |
+I (1378) dl::Model: +---------------------------------------+-------------------+---------+
+I (1388) dl::Model: | /layers.0/depthwise/depthwise.0/Conv  | Conv              | 2917us  |
+I (1398) dl::Model: +---------------------------------------+-------------------+---------+
+I (1408) dl::Model: | /layers.0/pointwise/pointwise.0/Conv  | Conv              | 2471us  |
+I (1408) dl::Model: +---------------------------------------+-------------------+---------+
+
+
+
+===================================================================================
+                        MOBILENETV1   0.25  96  int8
+        (generato con torch ma con script modificato genera_espdl_1.py, quello corrispettivo di tflite senza softmax )
+===================================================================================
+
+Mode: AUTO
+Iterations: 20
+Avg_Time_ms: 60.01
+Min_Time_ms: 60.01
+Max_Time_ms: 60.02
+
+Mode: SINGLE_CORE
+Iterations: 20
+Avg_Time_ms: 60.02
+Min_Time_ms: 60.00
+Max_Time_ms: 60.03
+
+Mode: MULTI_CORE
+Iterations: 20
+Avg_Time_ms: 53.72
+Min_Time_ms: 53.72
+Max_Time_ms: 53.73
+
+I (1176) BENCHMARK-DL: Model Loaded. Input Shape: [1, 96, 96, 3]
+
+I (1176) dl::Model: model:main_graph, version:0
+I (1176) dl::Model: MODEL LOCATION IN FLASH RODATA
+I (1186) dl::Model: +----------------+--------------+----------+--------------+
+I (1186) dl::Model: |                     memory summary                      |
+I (1196) dl::Model: +----------------+--------------+----------+--------------+
+I (1206) dl::Model: |                | internal RAM | PSRAM    | FLASH        |
+I (1206) dl::Model: +----------------+--------------+----------+--------------+
+I (1216) dl::Model: | fbs_model      |              |          | 530.67KB     |
+I (1226) dl::Model: |  -- parameter  |              |          |  -- 468.20KB |
+I (1236) dl::Model: +----------------+--------------+----------+--------------+
+I (1236) dl::Model: | parameter_copy |              | 468.20KB |              |
+I (1246) dl::Model: +----------------+--------------+----------+--------------+
+I (1256) dl::Model: | variable       |              | 54.00KB  |              |
+I (1256) dl::Model: +----------------+--------------+----------+--------------+
+I (1266) dl::Model: | others         | 23.40KB      | 22.91KB  |              |
+I (1276) dl::Model: +----------------+--------------+----------+--------------+
+I (1276) dl::Model: | total          | 23.40KB      | 545.11KB | 530.67KB     |
+I (1286) dl::Model: +----------------+--------------+----------+--------------+
+
+I (1366) dl::Model: +---------------------------------------+-------------------+---------+
+I (1366) dl::Model: |                           module summary                            |
+I (1376) dl::Model: +---------------------------------------+-------------------+---------+
+I (1376) dl::Model: | name                                  | type              | latency |
+I (1386) dl::Model: +---------------------------------------+-------------------+---------+
+I (1396) dl::Model: | total                                 |                   | 61835us |
+I (1406) dl::Model: +---------------------------------------+-------------------+---------+
+I (1416) dl::Model: | /stem/stem.0/Conv                     | Conv              | 16832us |
+I (1416) dl::Model: +---------------------------------------+-------------------+---------+
+I (1426) dl::Model: | /layers.12/pointwise/pointwise.0/Conv | Conv              | 9980us  |
+I (1436) dl::Model: +---------------------------------------+-------------------+---------+
+I (1446) dl::Model: | /fc/Gemm                              | Gemm              | 4921us  |
+I (1456) dl::Model: +---------------------------------------+-------------------+---------+
+I (1456) dl::Model: | /layers.0/depthwise/depthwise.0/Conv  | Conv              | 2751us  |
+I (1466) dl::Model: +---------------------------------------+-------------------+---------+
+I (1476) dl::Model: | /layers.0/pointwise/pointwise.2/Clip  | Clip              | 2390us  |
+I (1486) dl::Model: +---------------------------------------+-------------------+---------+
+

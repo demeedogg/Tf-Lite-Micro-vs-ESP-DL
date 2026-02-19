@@ -1,0 +1,189 @@
+Command: /home/steve/.espressif/python_env/idf5.5_py3.12_env/bin/python /home/steve/esp/v5.5.1/esp-idf/tools/idf_monitor.py -p /dev/ttyACM0 -b 115200 --toolchain-prefix xtensa-esp32s3-elf- --target esp32s3 --revision 0 /home/steve/esp/get_started/benchMarks/tflite_benchmark/build/tflite_benchmark.elf /home/steve/esp/get_started/benchMarks/tflite_benchmark/build/bootloader/bootloader.elf -m '/home/steve/.espressif/python_env/idf5.5_py3.12_env/bin/python' '/home/steve/esp/v5.5.1/esp-idf/tools/idf.py'
+[0;32mI (416) esp_image: segment 1: paddr=001ea9ac vaddr=3fc92700 sizeI (498) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (498) boot: Disabling RNG early entropy source...[0m
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40048c29
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+[0;32mI (24) boot: ESP-IDF v5.5.1-dirty 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Jan  8 2026 17:52:20[0m
+[0;32mI (25) boot: Multicore bootloader[0m
+[0;32mI (25) boot: chip revision: v0.2[0m
+[0;32mI (28) boot: efuse block revision: v1.3[0m
+[0;32mI (32) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (36) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (39) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (43) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (50) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 factory          factory app      00 00 00010000 007d0000[0m
+[0;32mI (63) boot: End of partition table[0m
+[0;32mI (66) esp_image: segment 0: paddr=00010020 vaddr=3c050020 size=1da984h (1943940) map[0m
+[0;32mI (416) esp_image: segment 1: paddr=001ea9ac vaddr=3fc92700 size=02f04h ( 12036) load[0m
+[0;32mI (419) esp_image: segment 2: paddr=001ed8b8 vaddr=40374000 size=02760h ( 10080) load[0m
+[0;32mI (423) esp_image: segment 3: paddr=001f0020 vaddr=42000020 size=48a38h (297528) map[0m
+[0;32mI (480) esp_image: segment 4: paddr=00238a60 vaddr=40376760 size=0bf78h ( 49016) load[0m
+[0;32mI (491) esp_image: segment 5: paddr=002449e0 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (498) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (498) boot: Disabling RNG early entropy source...[0m
+[0;32mI (509) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (509) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (510) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (511) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (516) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (520) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (524) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (529) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (534) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (538) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (544) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (548) MSPI Timing: PSRAM timing tuning index: 4[0m
+[0;32mI (552) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (556) esp_psram: Speed: 80MHz[0m
+[0;32mI (559) cpu_start: Multicore app[0m
+[0;32mI (968) esp_psram: SPI SRAM memory test OK[0m
+[0;32mI (977) cpu_start: Pro cpu start user code[0m
+[0;32mI (977) cpu_start: cpu freq: 240000000 Hz[0m
+[0;32mI (977) app_init: Application information:[0m
+[0;32mI (978) app_init: Project name:     tflite_benchmark[0m
+[0;32mI (982) app_init: App version:      1[0m
+[0;32mI (985) app_init: Compile time:     Jan 12 2026 13:15:38[0m
+[0;32mI (990) app_init: ELF file SHA256:  92640884f...[0m
+[0;32mI (995) app_init: ESP-IDF:          v5.5.1-dirty[0m
+[0;32mI (999) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (1003) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (1007) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (1011) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (1017) heap_init: At 3FC96680 len 00053090 (332 KiB): RAM[0m
+[0;32mI (1023) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (1028) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (1033) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (1039) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (1046) spi_flash: detected chip: boya[0m
+[0;32mI (1049) spi_flash: flash io: dio[0m
+[0;32mI (1052) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (1058) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (1065) main_task: Started on CPU0[0m
+[0;32mI (1075) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations[0m
+[0;32mI (1075) main_task: Calling app_main()[0m
+
+============================================================
+                  CHIP SPECIFICATIONS (TFLite)              
+============================================================
+Model             : ESP32-S3
+Cores             : 2
+CPU Frequency     : 240 MHz
+Flash Size        : 16 MB
+PSRAM Size        : 8 MB
+Internal RAM      : 425 KB
+============================================================
+
+
+============================================================
+                  ACCELERATION STATUS                       
+============================================================
+ESP-NN Optimization   : DISABLED (OFF)
+Details               : Using Generic Reference Kernels (Slow)
+Action                : Enable 'ESP-NN' in menuconfig for speedup
+============================================================
+
+
+============================================================
+                  TFLITE MEMORY PROFILE                     
+============================================================
+Tensor Arena Size     : 1048576 bytes
+Arena Actual Usage    : 330308 bytes (31.50%)
+Arena Headroom        : 718268 bytes (Unused/Wasted)
+============================================================
+
+[0;32mI (1225) TFLITE_BENCH: Warming up (1 rounds)...[0m
+[0;32mI (1515) TFLITE_BENCH: Running Benchmark (5 iterations)...[0m
+BENCHMARK_START
+Backend: TFLite_Micro
+ESP_NN_Active: 0
+Model_Arena_Used_Bytes: 330308
+System_SPIRAM_Used_KB: 1024
+Numero di cicli: 5
+Numero di cicli riscaldamento: 1
+Avg_Time_ms: 290.26
+Min_Time_ms: 290.21
+Max_Time_ms: 290.44
+FPS: 3.45
+BENCHMARK_END
+[0;32mI (3035) main_task: Returned from app_main()[0m
+[0;32mI (968) esp_psram: SPI SRAM memory test OK[0m
+[0;32mI (977) cpu_start: Pro cpu start user code[0m
+[0;32mI (977) cpu_start: cpu freq: 240000000 Hz[0m
+[0;32mI (977) app_init: Application information:[0m
+[0;32mI (977) app_init: Project name:     tflite_benchmark[0m
+[0;32mI (982) app_init: App version:      1[0m
+[0;32mI (985) app_init: Compile time:     Jan 12 2026 13:15:38[0m
+[0;32mI (990) app_init: ELF file SHA256:  92640884f...[0m
+[0;32mI (995) app_init: ESP-IDF:          v5.5.1-dirty[0m
+[0;32mI (999) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (1003) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (1007) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (1011) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (1017) heap_init: At 3FC96680 len 00053090 (332 KiB): RAM[0m
+[0;32mI (1022) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (1028) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (1033) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (1039) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (1046) spi_flash: detected chip: boya[0m
+[0;32mI (1048) spi_flash: flash io: dio[0m
+[0;32mI (1052) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (1058) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (1065) main_task: Started on CPU0[0m
+[0;32mI (1095) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations[0m
+[0;32mI (1095) main_task: Calling app_main()[0m
+
+============================================================
+                  CHIP SPECIFICATIONS (TFLite)              
+============================================================
+Model             : ESP32-S3
+Cores             : 2
+CPU Frequency     : 240 MHz
+Flash Size        : 16 MB
+PSRAM Size        : 8 MB
+Internal RAM      : 425 KB
+============================================================
+
+
+============================================================
+                  ACCELERATION STATUS                       
+============================================================
+ESP-NN Optimization   : DISABLED (OFF)
+Details               : Using Generic Reference Kernels (Slow)
+Action                : Enable 'ESP-NN' in menuconfig for speedup
+============================================================
+
+
+============================================================
+                  TFLITE MEMORY PROFILE                     
+============================================================
+Tensor Arena Size     : 1048576 bytes
+Arena Actual Usage    : 330308 bytes (31.50%)
+Arena Headroom        : 718268 bytes (Unused/Wasted)
+============================================================
+
+[0;32mI (1245) TFLITE_BENCH: Warming up (1 rounds)...[0m
+[0;32mI (1535) TFLITE_BENCH: Running Benchmark (5 iterations)...[0m
+BENCHMARK_START
+Backend: TFLite_Micro
+ESP_NN_Active: 0
+Model_Arena_Used_Bytes: 330308
+System_SPIRAM_Used_KB: 1024
+Numero di cicli: 5
+Numero di cicli riscaldamento: 1
+Avg_Time_ms: 290.26
+Min_Time_ms: 290.21
+Max_Time_ms: 290.43
+FPS: 3.45
+BENCHMARK_END
+[0;32mI (3045) main_task: Returned from app_main()[0m

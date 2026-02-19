@@ -1,0 +1,80 @@
+============================================================
+                  CHIP SPECIFICATIONS (ESP-DL)
+============================================================
+Model             : ESP32-S3
+Cores             : 2
+CPU Frequency     : 240 MHz
+Flash Size        : 16 MB
+PSRAM Size        : 8 MB
+Internal RAM      : 414 KB
+============================================================
+
+I (1088) BENCHMARK-DL: Model Loaded. Input Shape: [1, 96, 96, 3]
+
+I (1088) dl::Model: model:main_graph, version:0
+I (1088) dl::Model: MODEL LOCATION IN FLASH RODATA
+I (1098) dl::Model: +----------------+--------------+-----------+--------------+
+I (1098) dl::Model: |                      memory summary                      |
+I (1108) dl::Model: +----------------+--------------+-----------+--------------+
+I (1118) dl::Model: |                | internal RAM | PSRAM     | FLASH        |
+I (1118) dl::Model: +----------------+--------------+-----------+--------------+
+I (1128) dl::Model: | fbs_model      |              |           | 421.62KB     |
+I (1138) dl::Model: |  -- parameter  |              |           |  -- 410.50KB |
+I (1148) dl::Model: +----------------+--------------+-----------+--------------+
+I (1148) dl::Model: | parameter_copy |              | 410.50KB  |              |
+I (1158) dl::Model: +----------------+--------------+-----------+--------------+
+I (1168) dl::Model: | variable       |              | 603.00KB  |              |
+I (1168) dl::Model: +----------------+--------------+-----------+--------------+
+I (1178) dl::Model: | others         | 4.66KB       | 2.67KB    |              |
+I (1188) dl::Model: +----------------+--------------+-----------+--------------+
+I (1198) dl::Model: | total          | 4.66KB       | 1016.17KB | 421.62KB     |
+I (1198) dl::Model: +----------------+--------------+-----------+--------------+
+
+I (4098) dl::Model: +--------------------------------------------+-------------------+-----------+
+I (4098) dl::Model: |                               module summary                               |
+I (4098) dl::Model: +--------------------------------------------+-------------------+-----------+
+I (4108) dl::Model: | name                                       | type              | latency   |
+I (4118) dl::Model: +--------------------------------------------+-------------------+-----------+
+I (4128) dl::Model: | total                                      |                   | 2883371us |
+I (4138) dl::Model: +--------------------------------------------+-------------------+-----------+
+I (4148) dl::Model: | /features/features.12/Conv                 | Conv              | 1335909us |
+I (4148) dl::Model: +--------------------------------------------+-------------------+-----------+
+I (4158) dl::Model: | /features/features.7/Conv                  | Conv              | 779968us  |
+I (4168) dl::Model: +--------------------------------------------+-------------------+-----------+
+I (4178) dl::Model: | /features/features.10/Conv                 | Conv              | 659835us  |
+I (4188) dl::Model: +--------------------------------------------+-------------------+-----------+
+I (4198) dl::Model: | /features/features.2/Conv                  | Conv              | 41309us   |
+I (4208) dl::Model: +--------------------------------------------+-------------------+-----------+
+I (4208) dl::Model: | /features/features.0/Conv                  | Conv              | 28752us   |
+I (4218) dl::Model: +--------------------------------------------+-------------------+-----------+
+I (4228) dl::Model: | /features/features.5/Conv                  | Conv              | 21344us   |
+I (4238) dl::Model: +--------------------------------------------+-------------------+-----------+
+I (4248) dl::Model: | /features/features.4/MaxPool               | MaxPool           | 7015us    |
+I (4258) dl::Model: +--------------------------------------------+-------------------+-----------+
+I (4268) dl::Model: | /features/features.9/MaxPool               | MaxPool           | 3324us    |
+I (4278) dl::Model: +--------------------------------------------+-------------------+-----------+
+I (4278) dl::Model: | /classifier/classifier.2/Gemm              | Gemm              | 2835us    |
+I (4288) dl::Model: +--------------------------------------------+-------------------+-----------+
+I (4298) dl::Model: | /features/features.14/MaxPool              | MaxPool           | 1631us    |
+I (4308) dl::Model: +--------------------------------------------+-------------------+-----------+
+I (4318) dl::Model: | /classifier/classifier.0/GlobalAveragePool | GlobalAveragePool | 1258us    |
+I (4328) dl::Model: +--------------------------------------------+-------------------+-----------+
+I (4338) dl::Model: | PPQ_Operation_0                            | Transpose         | 172us     |
+I (4348) dl::Model: +--------------------------------------------+-------------------+-----------+
+I (4348) dl::Model: | /classifier/classifier.1/Flatten           | Flatten           | 19us      |
+I (4358) dl::Model: +--------------------------------------------+-------------------+-----------+
+
+I (4368) BENCHMARK-DL: Inizio sessione per modalità: SINGLE_CORE
+Mode: SINGLE_CORE
+Iterations: 20
+Avg_Time_ms: 2882.39
+Min_Time_ms: 2882.38
+Max_Time_ms: 2882.40
+I (90998) BENCHMARK-DL: Inizio sessione per modalità: MULTI_CORE
+Mode: MULTI_CORE
+Iterations: 20
+Avg_Time_ms: 1614.52
+Min_Time_ms: 1612.21
+Max_Time_ms: 1614.67
+I (139548) BENCHMARK-DL: Benchmark completato.
+I (139548) main_task: Returned from app_main()

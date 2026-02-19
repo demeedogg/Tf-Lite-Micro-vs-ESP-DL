@@ -1,0 +1,5 @@
+gli script di quantizzazione non servono piu perchè li ho inclusi dentro lo script di generazione del modello in tflite, così non devo runnare
+2 script di tflite ma direttamente uno solo. Lo script che serve è quello quantizza_espdl_generico.py che mi conveerte i file .onnx generati dallo script
+tflite che converte con tf2onnx.
+
+ora la cartella in cui sono contenuti è nascosta (con un "." all'inzio del nome)

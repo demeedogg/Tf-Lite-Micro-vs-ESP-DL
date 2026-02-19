@@ -1,0 +1,24 @@
+ottenuti con script genera_tflite_1.py, lo script genera_tflite_0 non runna mi da errore
+
+============================================================
+                  TFLITE MEMORY PROFILE
+============================================================
+Tensor Arena Size     : 1048576 bytes
+Arena Actual Usage    : 115076 bytes (10.97%)
+Arena Headroom        : 933500 bytes (Unused/Wasted)
+============================================================
+
+I (936) TFLITE_BENCH: Warming up (1 rounds)...
+I (1056) TFLITE_BENCH: Running Benchmark (5 iterations)...
+BENCHMARK_START
+Backend: TFLite_Micro
+Model_Arena_Used_Bytes: 115076
+System_SPIRAM_Used_KB: 1024
+Numero di cicli: 5
+Numero di cicli riscaldamento: 1
+Avg_Time_ms: 114.06
+Min_Time_ms: 114.01
+Max_Time_ms: 114.26
+FPS: 8.77
+BENCHMARK_END
+I (1666) main_task: Returned from app_main()

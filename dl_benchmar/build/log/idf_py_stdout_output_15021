@@ -1,0 +1,87 @@
+Command: ninja flash
+[1/5] cd /home/steve/esp/get_started/benchMarks/dl_benchmar/build/esp-idf/esptool_py && /home/steve/.espressif/python_env/idf5.5_py3.12_env/bin/python /home/steve/esp/v5.5.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /home/steve/esp/get_started/benchMarks/dl_benchmar/build/partition_table/partition-table.bin /home/steve/esp/get_started/benchMarks/dl_benchmar/build/dl_benchmark.bin
+dl_benchmark.bin binary size 0x16bff0 bytes. Smallest app partition is 0x7d0000 bytes. 0x664010 bytes (82%) free.
+[2/5] Performing build step for 'bootloader'
+[1/1] cd /home/steve/esp/get_started/benchMarks/dl_benchmar/build/bootloader/esp-idf/esptool_py && /home/steve/.espressif/python_env/idf5.5_py3.12_env/bin/python /home/steve/esp/v5.5.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 /home/steve/esp/get_started/benchMarks/dl_benchmar/build/bootloader/bootloader.bin
+Bootloader binary size 0x5240 bytes. 0x2dc0 bytes (36%) free.
+[3/5] No install step for 'bootloader'
+[4/5] Completed 'bootloader'
+[4/5] cd /home/steve/esp/v5.5.1/esp-idf/components/esptool_py && /home/steve/.espressif/tools/cmake/3.30.2/bin/cmake -D IDF_PATH=/home/steve/esp/v5.5.1/esp-idf -D "SERIAL_TOOL=/home/steve/.espressif/python_env/idf5.5_py3.12_env/bin/python;;/home/steve/esp/v5.5.1/esp-idf/components/esptool_py/esptool/esptool.py;--chip;esp32s3" -D "SERIAL_TOOL_ARGS=--before=default_reset;--after=hard_reset;write_flash;@flash_args" -D WORKING_DIRECTORY=/home/steve/esp/get_started/benchMarks/dl_benchmar/build -P /home/steve/esp/v5.5.1/esp-idf/components/esptool_py/run_serial_tool.cmake
+esptool.py --chip esp32s3 -p /dev/ttyACM0 -b 460800 --before=default_reset --after=hard_reset write_flash --flash_mode dio --flash_freq 80m --flash_size 16MB 0x0 bootloader/bootloader.bin 0x10000 dl_benchmark.bin 0x8000 partition_table/partition-table.bin
+esptool.py v4.11.dev1
+Serial port /dev/ttyACM0
+Connecting...
+Chip is ESP32-S3 (QFN56) (revision v0.2)
+Features: WiFi, BLE, Embedded PSRAM 8MB (AP_3v3)
+Crystal is 40MHz
+USB mode: USB-Serial/JTAG
+MAC: dc:b4:d9:0b:3a:5c
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 460800
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00000000 to 0x00005fff...
+Flash will be erased from 0x00010000 to 0x0017bfff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+SHA digest in image updated
+Compressed 21056 bytes to 13396...
+Writing at 0x00000000... (100 %)
+Wrote 21056 bytes (13396 compressed) at 0x00000000 in 0.4 seconds (effective 412.5 kbit/s)...
+Hash of data verified.
+Compressed 1490928 bytes to 730364...
+Writing at 0x00010000... (2 %)
+Writing at 0x0001de71... (4 %)
+Writing at 0x00023089... (6 %)
+Writing at 0x000270f2... (8 %)
+Writing at 0x0002b156... (11 %)
+Writing at 0x0002f1ba... (13 %)
+Writing at 0x000333dc... (15 %)
+Writing at 0x00037a44... (17 %)
+Writing at 0x0003be90... (20 %)
+Writing at 0x000402ea... (22 %)
+Writing at 0x0004474d... (24 %)
+Writing at 0x00048bb1... (26 %)
+Writing at 0x0004cf2b... (28 %)
+Writing at 0x000557b8... (31 %)
+Writing at 0x00061eb4... (33 %)
+Writing at 0x0006d894... (35 %)
+Writing at 0x00073760... (37 %)
+Writing at 0x0007c573... (40 %)
+Writing at 0x00082a79... (42 %)
+Writing at 0x00088484... (44 %)
+Writing at 0x0008f4ce... (46 %)
+Writing at 0x0009667a... (48 %)
+Writing at 0x0009d9c8... (51 %)
+Writing at 0x000a37d5... (53 %)
+Writing at 0x000a9e1d... (55 %)
+Writing at 0x000b1662... (57 %)
+Writing at 0x000b7371... (60 %)
+Writing at 0x000bc584... (62 %)
+Writing at 0x000c22ff... (64 %)
+Writing at 0x000cc2c6... (66 %)
+Writing at 0x000d2b93... (68 %)
+Writing at 0x000de395... (71 %)
+Writing at 0x000f592e... (73 %)
+Writing at 0x00105d82... (75 %)
+Writing at 0x0010d569... (77 %)
+Writing at 0x0011608a... (80 %)
+Writing at 0x00120122... (82 %)
+Writing at 0x00126095... (84 %)
+Writing at 0x0012bfba... (86 %)
+Writing at 0x00131885... (88 %)
+Writing at 0x00139955... (91 %)
+Writing at 0x0014303c... (93 %)
+Writing at 0x0016550c... (95 %)
+Writing at 0x001728b5... (97 %)
+Writing at 0x00178845... (100 %)
+Wrote 1490928 bytes (730364 compressed) at 0x00010000 in 11.9 seconds (effective 1001.4 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 69...
+Writing at 0x00008000... (100 %)
+Wrote 3072 bytes (69 compressed) at 0x00008000 in 0.1 seconds (effective 480.9 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...

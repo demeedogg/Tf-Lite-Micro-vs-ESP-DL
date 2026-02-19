@@ -1,0 +1,23 @@
+
+============================================================
+                  CHIP SPECIFICATIONS (TFLite)
+============================================================
+Model             : ESP32-S3
+Cores             : 2
+CPU Frequency     : 240 MHz
+Flash Size        : 16 MB
+PSRAM Size        : 8 MB
+Internal RAM      : 426 KB
+============================================================
+
+I (1593) TFLITE_BENCH: Warming up (5 rounds)...
+I (19113) TFLITE_BENCH: Running Benchmark (10 iterations)...
+BENCHMARK_START
+Backend: TFLite_Micro
+Peak_RAM_Usage_KB: 0
+Iterations: 10
+Avg_Time_ms: 3503.84
+Min_Time_ms: 3503.80
+Max_Time_ms: 3504.18
+BENCHMARK_END
+

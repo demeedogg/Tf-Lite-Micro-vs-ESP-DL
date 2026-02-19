@@ -1,0 +1,59 @@
+I (1015) dl::Model: +----------------+--------------+----------+--------------+
+I (1025) dl::Model: |                     memory summary                      |
+I (1025) dl::Model: +----------------+--------------+----------+--------------+
+I (1035) dl::Model: |                | internal RAM | PSRAM    | FLASH        |
+I (1045) dl::Model: +----------------+--------------+----------+--------------+
+I (1045) dl::Model: | fbs_model      |              |          | 192.80KB     |
+I (1055) dl::Model: |  -- parameter  |              |          |  -- 182.98KB |
+I (1065) dl::Model: +----------------+--------------+----------+--------------+
+I (1075) dl::Model: | parameter_copy |              | 182.98KB |              |
+I (1075) dl::Model: +----------------+--------------+----------+--------------+
+I (1085) dl::Model: | variable       |              | 360.00KB |              |
+I (1095) dl::Model: +----------------+--------------+----------+--------------+
+I (1095) dl::Model: | others         | 3.92KB       | 2.66KB   |              |
+I (1105) dl::Model: +----------------+--------------+----------+--------------+
+I (1115) dl::Model: | total          | 3.92KB       | 545.64KB | 192.80KB     |
+I (1115) dl::Model: +----------------+--------------+----------+--------------+
+
+I (2045) dl::Model: +-----------------------------+---------+----------+
+I (2045) dl::Model: |                  module summary                  |
+I (2045) dl::Model: +-----------------------------+---------+----------+
+I (2055) dl::Model: | name                        | type    | latency  |
+I (2055) dl::Model: +-----------------------------+---------+----------+
+I (2065) dl::Model: | total                       |         | 914970us |
+I (2075) dl::Model: +-----------------------------+---------+----------+
+I (2075) dl::Model: | /decoder/decoder.1/Conv     | Conv    | 661831us |
+I (2085) dl::Model: +-----------------------------+---------+----------+
+I (2095) dl::Model: | /encoder/encoder.6/Conv     | Conv    | 164777us |
+I (2095) dl::Model: +-----------------------------+---------+----------+
+I (2105) dl::Model: | /decoder/decoder.9/Conv     | Conv    | 34769us  |
+I (2105) dl::Model: +-----------------------------+---------+----------+
+I (2115) dl::Model: | /decoder/decoder.5/Conv     | Conv    | 20053us  |
+I (2125) dl::Model: +-----------------------------+---------+----------+
+I (2125) dl::Model: | /decoder/decoder.8/Resize   | Resize  | 9452us   |
+I (2135) dl::Model: +-----------------------------+---------+----------+
+I (2145) dl::Model: | /encoder/encoder.0/Conv     | Conv    | 8190us   |
+I (2145) dl::Model: +-----------------------------+---------+----------+
+I (2155) dl::Model: | /encoder/encoder.3/Conv     | Conv    | 7355us   |
+I (2165) dl::Model: +-----------------------------+---------+----------+
+I (2165) dl::Model: | /decoder/decoder.4/Resize   | Resize  | 4525us   |
+I (2175) dl::Model: +-----------------------------+---------+----------+
+I (2185) dl::Model: | /decoder/decoder.0/Resize   | Resize  | 2215us   |
+I (2185) dl::Model: +-----------------------------+---------+----------+
+I (2195) dl::Model: | /decoder/decoder.10/Sigmoid | Sigmoid | 1803us   |
+I (2195) dl::Model: +-----------------------------+---------+----------+
+
+I (2205) BENCHMARK-DL: Inizio sessione per modalità: SINGLE_CORE
+Mode: SINGLE_CORE
+Iterations: 20
+Avg_Time_ms: 914.17
+Min_Time_ms: 914.16
+Max_Time_ms: 914.18
+I (29755) BENCHMARK-DL: Inizio sessione per modalità: MULTI_CORE
+Mode: MULTI_CORE
+Iterations: 20
+Avg_Time_ms: 518.80
+Min_Time_ms: 518.74
+Max_Time_ms: 518.87
+I (45355) BENCHMARK-DL: Benchmark completato.
+I (45355) main_task: Returned from app_main()

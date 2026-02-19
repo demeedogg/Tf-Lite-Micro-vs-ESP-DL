@@ -1,0 +1,117 @@
+Command: /home/steve/.espressif/python_env/idf5.5_py3.12_env/bin/python /home/steve/esp/v5.5.1/esp-idf/tools/idf_monitor.py -p /dev/ttyACM0 -b 115200 --toolchain-prefix xtensa-esp32s3-elf- --target esp32s3 --revision 0 /home/steve/esp/get_started/benchMarks/dl_benchmar/build/dl_benchmark.elf /home/steve/esp/get_started/benchMarks/dl_benchmar/build/bootloader/bootloader.elf -m '/home/steve/.espressif/python_env/idf5.5_py3.12_env/bin/python' '/home/steve/esp/v5.5.1/esp-idf/tools/idf.py'
+[0;32mI (188) esp_image: segment 1: paddr=000aee90 vaddr=3fc94400 sizeESP-ROM:esp32s3-20210327[0m
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x420098af
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+[0;32mI (24) boot: ESP-IDF v5.5.1-dirty 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Jan  7 2026 19:24:32[0m
+[0;32mI (25) boot: Multicore bootloader[0m
+[0;32mI (25) boot: chip revision: v0.2[0m
+[0;32mI (28) boot: efuse block revision: v1.3[0m
+[0;32mI (32) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (35) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (39) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (43) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (50) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (56) boot:  0 factory          factory app      00 00 00010000 007d0000[0m
+[0;32mI (63) boot: End of partition table[0m
+[0;32mI (66) esp_image: segment 0: paddr=00010020 vaddr=3c100020 size=9ee68h (650856) map[0m
+[0;32mI (188) esp_image: segment 1: paddr=000aee90 vaddr=3fc94400 size=01188h (  4488) load[0m
+[0;32mI (190) esp_image: segment 2: paddr=000b0020 vaddr=42000020 size=f2e1ch (994844) map[0m
+[0;32mI (367) esp_image: segment 3: paddr=001a2e44 vaddr=3fc95588 size=020d8h (  8408) load[0m
+[0;32mI (370) esp_image: segment 4: paddr=001a4f24 vaddr=40374000 size=1039ch ( 66460) load[0m
+[0;32mI (386) esp_image: segment 5: paddr=001b52c8 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (393) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (393) boot: Disabling RNG early entropy source...[0m
+[0;32mI (404) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (404) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (404) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (406) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (410) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (414) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (419) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (423) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (428) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (433) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (438) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (443) MSPI Timing: PSRAM timing tuning index: 4[0m
+[0;32mI (447) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (450) esp_psram: Speed: 80MHz[0m
+[0;32mI (453) cpu_start: Multicore app[0m
+[0;32mI (863) esp_psram: SPI SRAM memory test OK[0m
+[0;32mI (872) cpu_start: Pro cpu start user code[0m
+[0;32mI (872) cpu_start: cpu freq: 240000000 Hz[0m
+[0;32mI (872) app_init: Application information:[0m
+[0;32mI (872) app_init: Project name:     dl_benchmark[0m
+[0;32mI (876) app_init: App version:      1[0m
+[0;32mI (879) app_init: Compile time:     Jan  7 2026 19:23:55[0m
+[0;32mI (885) app_init: ELF file SHA256:  eaea5e01b...[0m
+[0;32mI (889) app_init: ESP-IDF:          v5.5.1-dirty[0m
+[0;32mI (893) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (897) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (901) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (905) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (911) heap_init: At 3FC992D8 len 00050438 (321 KiB): RAM[0m
+[0;32mI (916) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (921) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (927) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (932) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (939) spi_flash: detected chip: boya[0m
+[0;32mI (942) spi_flash: flash io: dio[0m
+[0;32mI (945) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (951) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (958) main_task: Started on CPU0[0m
+[0;32mI (968) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations[0m
+[0;32mI (968) main_task: Calling app_main()[0m
+
+============================================================
+                  CHIP SPECIFICATIONS (ESP-DL)              
+============================================================
+Model             : ESP32-S3
+Cores             : 2
+CPU Frequency     : 240 MHz
+Flash Size        : 16 MB
+PSRAM Size        : 8 MB
+Internal RAM      : 414 KB
+============================================================
+
+[0;32mI (1088) BENCHMARK-DL: Model Loaded. Input Shape: [1, 96, 96, 3][0m
+
+[0;32mI (1088) dl::Model: model:main_graph, version:0[0m
+[0;32mI (1088) dl::Model: MODEL LOCATION IN FLASH RODATA[0m
+[0;32mI (1098) dl::Model: +----------------+--------------+-----------+--------------+[0m
+[0;32mI (1098) dl::Model: |                      memory summary                      |[0m
+[0;32mI (1108) dl::Model: +----------------+--------------+-----------+--------------+[0m
+[0;32mI (1118) dl::Model: |                | internal RAM | PSRAM     | FLASH        |[0m
+[0;32mI (1118) dl::Model: +----------------+--------------+-----------+--------------+[0m
+[0;32mI (1128) dl::Model: | fbs_model      |              |           | 421.62KB     |[0m
+[0;32mI (1138) dl::Model: |  -- parameter  |              |           |  -- 410.50KB |[0m
+[0;32mI (1148) dl::Model: +----------------+--------------+-----------+--------------+[0m
+[0;32mI (1148) dl::Model: | parameter_copy |              | 410.50KB  |              |[0m
+[0;32mI (1158) dl::Model: +----------------+--------------+-----------+--------------+[0m
+[0;32mI (1168) dl::Model: | variable       |              | 603.00KB  |              |[0m
+[0;32mI (1168) dl::Model: +----------------+--------------+-----------+--------------+[0m
+[0;32mI (1178) dl::Model: | others         | 4.66KB       | 2.67KB    |              |[0m
+[0;32mI (1188) dl::Model: +----------------+--------------+-----------+--------------+[0m
+[0;32mI (1198) dl::Model: | total          | 4.66KB       | 1016.17KB | 421.62KB     |[0m
+[0;32mI (1198) dl::Model: +----------------+--------------+-----------+--------------+[0m
+
+[0;32mI (4098) dl::Model: +--------------------------------------------+-------------------+-----------+[0m
+[0;32mI (4098) dl::Model: |                               module summary                               |[0m
+[0;32mI (4098) dl::Model: +--------------------------------------------+-------------------+-----------+[0m
+[0;32mI (4108) dl::Model: | name                                       | type              | latency   |[0m
+[0;32mI (4118) dl::Model: +--------------------------------------------+-------------------+-----------+[0m
+[0;32mI (4128) dl::Model: | total                                      |                   | 2883371us |[0m
+[0;32mI (4138) dl::Model: +--------------------------------------------+-------------------+-----------+[0m
+[0;32mI (4148) dl::Model: | /features/features.12/Conv                 | Conv              | 1335909us |[0m
+[0;32mI (4148) dl::Model: +--------------------------------------------+-------------------+-----------+[0m
+[0;32mI (4158) dl::Model: | /features/features.7/Conv                  | Conv              | 779968us  |[0m
+[0;32mI (4168) dl::Model: +--------------------------------------------+-------------------+-----------+[0m
+[0;32mI (4178) dl::Model: | /features/features.10/Con

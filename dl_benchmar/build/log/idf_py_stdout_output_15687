@@ -1,0 +1,23 @@
+Command: ninja size
+[0/1] cd /home/steve/esp/get_started/benchMarks/dl_benchmar/build && /home/steve/.espressif/tools/cmake/3.30.2/bin/cmake -D "IDF_SIZE_TOOL=/home/steve/.espressif/python_env/idf5.5_py3.12_env/bin/python;-m;esp_idf_size" -D MAP_FILE=/home/steve/esp/get_started/benchMarks/dl_benchmar/build/dl_benchmark.map -D OUTPUT_JSON= -P /home/steve/esp/v5.5.1/esp-idf/tools/cmake/run_size_tool.cmake
+                            Memory Type Usage Summary                             
+┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Memory Type/Section ┃ Used [bytes] ┃ Used [%] ┃ Remain [bytes] ┃ Total [bytes] ┃
+┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ Flash Code          │       994856 │          │                │               │
+│    .text            │       994856 │          │                │               │
+│ Flash Data          │       416568 │          │                │               │
+│    .rodata          │       416312 │          │                │               │
+│    .appdesc         │          256 │          │                │               │
+│ DIRAM               │        70259 │    20.56 │         271501 │        341760 │
+│    .text            │        50075 │    14.65 │                │               │
+│    .data            │        12896 │     3.77 │                │               │
+│    .bss             │         7288 │     2.13 │                │               │
+│ IRAM                │        16384 │    100.0 │              0 │         16384 │
+│    .text            │        15356 │    93.73 │                │               │
+│    .vectors         │         1028 │     6.27 │                │               │
+│ RTC SLOW            │           32 │     0.39 │           8160 │          8192 │
+│    .force_slow      │           32 │     0.39 │                │               │
+│ RTC FAST            │           24 │     0.29 │           8168 │          8192 │
+│    .rtc_reserved    │           24 │     0.29 │                │               │
+└─────────────────────┴──────────────┴──────────┴────────────────┴───────────────┘
